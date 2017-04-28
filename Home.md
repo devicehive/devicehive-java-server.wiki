@@ -1,1 +1,1 @@
-Welcome to the devicehive-java-server wiki!
+Welcome to the DeviceHive wiki!
