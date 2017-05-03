@@ -28,16 +28,17 @@ If there are no errors, compilation and packaging are completed and you can go t
 
 Running Apache Kafka
 -----------------------
-Start Zookeeper and Apache Kafka brokers as explained at official documentation (`http://kafka.apache.org/documentation.html#quickstart`).
+Start Zookeeper and Apache Kafka brokers as explained at official documentation (http://kafka.apache.org/documentation.html#quickstart).
 If your Kafka brokers are installed on the different machines, please specify their hostname/ports at app.properties file.
 You need to update zookeeper.connect (zookeeper's contact point) and bootstrap.servers (list of brokers) properties.
 
 Starting database
 ---------------------
-After you have downloaded and installed PostgreSQL (see https://wiki.postgresql.org/wiki/Detailed_installation_guides) 
-you have to create new user. This step is required for database migrations to work properly. By default, DH expects that
-the username is `postgres` and the password is `12345`. You can change this in the DH configuration files.
-Create database with the name `devicehive` using user that have been created at step 1. This user should be the owner of the database.
+Download and install PostgreSQL (see https://wiki.postgresql.org/wiki/Detailed_installation_guides) 
+By default, DH expects a user with the username `postgres` and the password `12345`. You can change this in the DH configuration files.
+
+Create database with the name `devicehive` with the `postgres` user. This user should be the owner of the database.
+
 Database schema will be initialized on application startup.
 
 Running application
