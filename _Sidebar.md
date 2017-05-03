@@ -1,1 +1,7 @@
 * [Home](https://github.com/devicehive/devicehive-java-server/wiki)
+* [Getting Started](https://github.com/devicehive/devicehive-java-server/wiki/Getting-started)
+* [How To Use](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use)
+* [Configuration](https://github.com/devicehive/devicehive-java-server/wiki/Configuration)
+* [Storage Options](https://github.com/devicehive/devicehive-java-server/wiki/Storage-options)
+* [Client Libraries](https://github.com/devicehive/devicehive-java-server/wiki/Client-libraries)
+* [Dashboard](https://github.com/devicehive/devicehive-java-server/wiki/Dashboard)
