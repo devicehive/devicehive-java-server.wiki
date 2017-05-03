@@ -11,7 +11,7 @@ In order to use DeviceHive framework you must have the following components inst
 
 Build packages
 --------------
-* Download source code from [GitHub](https://github.com/devicehive/devicehive-java-server) using "Download ZIP" button.
+Download source code from [GitHub](https://github.com/devicehive/devicehive-java-server) using "Download ZIP" button.
 It should always point to recent stable or beta release, but you always can get any other tag or branch.
 It also can be done using one of [Git version control client](http://git-scm.com/downloads/guis) or git command line tool.
 If you prefer git, clone project using command
@@ -34,16 +34,15 @@ You need to update zookeeper.connect (zookeeper's contact point) and bootstrap.s
 
 Starting database
 ---------------------
-* After you have downloaded and installed PostgreSQL (see https://wiki.postgresql.org/wiki/Detailed_installation_guides) 
+After you have downloaded and installed PostgreSQL (see https://wiki.postgresql.org/wiki/Detailed_installation_guides) 
 you have to create new user. This step is required for database migrations to work properly. By default, DH expects that
 the username is `postgres` and the password is `12345`. You can change this in the DH configuration files.
-* Create database with the name `devicehive` using user that have been created at step 1. This user should be owner of 
-database.
-* Database schema will be initialized on application startup.
+Create database with the name `devicehive` using user that have been created at step 1. This user should be the owner of the database.
+Database schema will be initialized on application startup.
 
 Running application
 ---------------------
-* To start application, you have to start the backend and the frontend. To do this, first run following command:
+To start the application, you have to start the backend and the frontend. To do this, first run following command:
 
 `java -jar ${devicehive-java-server-directory}/devicehive-backend/target/devicehive-backend-<version>-boot.jar`
  
