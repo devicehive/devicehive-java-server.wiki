@@ -51,3 +51,9 @@ Wait for the application to start, then run:
 `java -jar ${devicehive-java-server-directory}/devicehive-frontend/target/devicehive-frontend-<version>-boot.jar`
 
 This will start embedded undertow application server on default port 8080 and deploy DeviceHive application.
+
+# Running DeviceHive Server using Docker
+We have published a DeviceHive docker container so you can utilize docker's virtualization features with DeviceHive. 
+Check out [DeviceHive on Docker Hub](https://hub.docker.com/r/devicehive/devicehive/) with the instructions on 
+how to use it. You can check dockerfile implementation as well as the script for setting up a new instance running 
+under nginx on [DeviceHive Docker](https://github.com/devicehive/devicehive-docker) 
