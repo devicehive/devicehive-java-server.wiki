@@ -1,0 +1,1 @@
+* [Home](https://github.com/devicehive/devicehive-java-server/wiki)
