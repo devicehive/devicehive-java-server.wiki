@@ -1,2 +1,2 @@
 DeviceHive is an open source IoT data platform with a wide range of device integration options. 
-With DeviceHive, you can set up connected devices to quickly and securely interact with the cloud and with other devices.
+With DeviceHive, you can set up connected devices to quickly and securely interact with the cloud and with other devices. It provides the communication layer, control software and multi-platform libraries to bootstrap development of smart energy, home automation, remote sensing, telemetry, remote control and monitoring software and much more.
