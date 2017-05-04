@@ -23,17 +23,32 @@ DeviceHive Metadata is the information about users, networks of devices, and the
 | unassignNetwork | Administrator or Key (ManageUser) | DELETE /user/{id}/network/{networkId} | Removes association between network and user. |
 
 #### Resource Representation
+id (integer, optional),
 
-`{
-    "id": {integer},
-    "login": {string},
-    "facebookLogin": {string},
-    "googleLogin": {string},
-    "githubLogin": {string},
-    "role": {integer},
-    "status": {integer},
-    "lastLogin": {datetime}
-}`
+login (string),
+
+passwordHash (string, optional),
+
+passwordSalt (string, optional),
+
+loginAttempts (integer, optional),
+
+role (string, optional) = ['ADMIN', 'CLIENT'],
+
+status (string, optional) = ['ACTIVE', 'LOCKED_OUT', 'DISABLED', 'DELETED'],
+
+lastLogin (string, optional),
+
+googleLogin (string, optional),
+
+facebookLogin (string, optional),
+
+githubLogin (string, optional),
+
+data (JsonStringWrapper, optional),
+
+admin (boolean, optional)
+
 
 ### Network
 | Method | Authorization | Uri	| Description |
