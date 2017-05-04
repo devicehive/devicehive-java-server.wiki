@@ -42,7 +42,7 @@ Represents a user with credentials and API access rights (client or administrato
 
 Represents an isolation entity that encapsulates multiple devices with controlled access.
 
-| Method | Authorization                        | Uri                  | Description                                                                                    |
+| Method | Authorization                        | Uri                  | Description                  |       
 |--------|--------------------------------------|----------------------|---------------------------------------|
 | list   | Administrator or Key (GetNetwork)    | GET /network         | Gets list of device networks. The result list is limited to networks the client has access to. |
 | get    | Administrator or Key (GetNetwork)    | GET /network/{id}    | Gets information about device network and its devices.                                         |
@@ -62,6 +62,26 @@ Represents an isolation entity that encapsulates multiple devices with controlle
 ### Device
 
 Represents a unit that runs microcode.
+
+Method|Authorization|Uri|Description
+-----|-----|-----|-----
+list|User or Key (GetDevice)|GET /device|Gets list of devices.
+get|User or Device or Key (GetDevice)|GET /device/{id}|Gets information about device.
+register|User or Device or Key (RegisterDevice)|PUT /device/{id}|Registers or updates a device. For initial device registration, only 'name' and 'deviceClass' properties are required.
+delete|User or Device or Key (RegisterDevice)|DELETE /device/{id}|Deletes an existing device.
+equipment|User or Key (GetDeviceState)|GET /device/{id}/equipment|Gets current state of device equipment.
+
+#### Resource Representation
+
+name | value 
+-----|-------
+id | (integer, optional)
+guid | (string, optional)
+name | (string, optional)
+data | (JsonStringWrapper, optional)
+network | (NetworkVO, optional)
+deviceClass | (DeviceClassVO, optional)
+isBlocked | (boolean, optional)
 
 ### Device Class
 
