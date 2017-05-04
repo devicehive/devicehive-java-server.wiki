@@ -9,16 +9,16 @@ Represents a user with credentials and API access rights (client or administrato
 
 | Method | Authorization | Uri	| Description |
 |--------|---------------|------|-------------|
-| list | Administrator or Key (ManageUser) | GET /user | Gets list of users. |
-| get | User or Key (GetCurrentUser) | GET /user/{id}| Gets information about user and its assigned networks. Only administrators are allowed to get information about any user. User-level accounts can only retrieve information about themselves. |
-| insert | Administrator or Key (ManageUser) | POST /user | Creates new user. |
-| update | User or Key (UpdateCurrentUser) | PUT /user/{id} | Updates an existing user. Only administrators are allowed to update any property of any user. User-level accounts can only change their own password. They provide a valid current password in the 'oldPassword' property. |
-| delete | Administrator or Key (ManageUser) | DELETE /user/{id} | Deletes an existing user. |
-| getCurrent | Administrator or Key (GetCurrentUser) | GET /user/current | Get information about the current user. |
-| updateCurrentUser | Administrator or Key (UpdateCurrentUser) | PUT /user/current | Updates an existing user. Only administrators are allowed to update any property of any user. User-level accounts can only change their own password| 
-| getNetwork | Administrator or Key (ManageUser) |GET /user/{id}/network/{networkId}| Gets information about user/network association. |
-| assignNetwork | Administrator or Key (ManageUser) |PUT /user/{id}/network/{networkId}| Associates network with the user. |
-| unassignNetwork | Administrator or Key (ManageUser) |DELETE /user/{id}/network/{networkId}| Removes association between network and user. |
+| list | ManageUser | GET /user | Gets list of users. |
+| get | GetCurrentUser | GET /user/{id}| Gets information about user and its assigned networks. Only administrators are allowed to get information about any user. User-level accounts can only retrieve information about themselves. |
+| insert |ManageUser | POST /user | Creates new user. |
+| update | UpdateCurrentUser | PUT /user/{id} | Updates an existing user. Only administrators are allowed to update any property of any user. User-level accounts can only change their own password. They provide a valid current password in the 'oldPassword' property. |
+| delete | ManageUser | DELETE /user/{id} | Deletes an existing user. |
+| getCurrent | GetCurrentUser)| GET /user/current | Get information about the current user. |
+| updateCurrentUser | UpdateCurrentUser | PUT /user/current | Updates an existing user. Only administrators are allowed to update any property of any user. User-level accounts can only change their own password| 
+| getNetwork |ManageUser |GET /user/{id}/network/{networkId}| Gets information about user/network association. |
+| assignNetwork | ManageUser|PUT /user/{id}/network/{networkId}| Associates network with the user. |
+| unassignNetwork | ManageUser|DELETE /user/{id}/network/{networkId}| Removes association between network and user. |
 
 #### Resource Representation
 |name | value |
@@ -44,11 +44,11 @@ Represents an isolation entity that encapsulates multiple devices with controlle
 
 | Method | Authorization                        | Uri                  | Description                  |       
 |--------|--------------------------------------|----------------------|---------------------------------------|
-| list   | Administrator or Key (GetNetwork)    | GET /network         | Gets list of device networks. The result list is limited to networks the client has access to. |
-| get    | Administrator or Key (GetNetwork)    | GET /network/{id}    | Gets information about device network and its devices.                                         |
-| insert | Administrator or Key (ManageNetwork) | POST /network        | Creates new device network.                                                                    |
-| update | Administrator or Key (ManageNetwork) | PUT /network/{id}    | Updates an existing device network.                                                            |
-| delete | Administrator or Key (ManageNetwork) | DELETE /network/{id} | Deletes an existing device network.                                                            |
+| list   | GetNetwork   | GET /network         | Gets list of device networks. The result list is limited to networks the client has access to. |
+| get    |GetNetwork| GET /network/{id}    | Gets information about device network and its devices.                                         |
+| insert | ManageNetwork| POST /network        | Creates new device network.                                                                    |
+| update | ManageNetwork | PUT /network/{id}    | Updates an existing device network.                                                            |
+| delete | ManageNetwork | DELETE /network/{id} | Deletes an existing device network.                                                            |
 
 #### Resource Representation
 |name | value |
@@ -65,11 +65,12 @@ Represents a unit that runs microcode.
 
 Method|Authorization|Uri|Description
 -----|-----|-----|-----
-list|User or Key (GetDevice)|GET /device|Gets list of devices.
-get|User or Device or Key (GetDevice)|GET /device/{id}|Gets information about device.
-register|User or Device or Key (RegisterDevice)|PUT /device/{id}|Registers or updates a device. For initial device registration, only 'name' and 'deviceClass' properties are required.
-delete|User or Device or Key (RegisterDevice)|DELETE /device/{id}|Deletes an existing device.
-equipment|User or Key (GetDeviceState)|GET /device/{id}/equipment|Gets current state of device equipment.
+list|GetDevice|GET /device|Gets list of devices.
+get|GetDevice|GET /device/{id}|Gets information about device.
+register|RegisterDevice|PUT /device/{id}|Registers or updates a device. For initial device registration, only 'name' and 'deviceClass' properties are required.
+delete|RegisterDevice|DELETE /device/{id}|Deletes an existing device.
+equipment|GetDeviceState|GET /device/{id}/equipment|Gets current state of device equipment.
+equipmentByCode| GetDeviceState| GET /device/{id}/equipment/{code}| Gets current state of device equipment by code.
 
 #### Resource Representation
 
@@ -86,5 +87,13 @@ isBlocked | (boolean, optional)
 ### Device Class
 
 Represents an entity that holds all meta-information about particular type of devices.
+
+Method|Authorization|Uri|Description
+-----|-----|-----|-----
+list|ManageDeviceClass|GET /device/class|Gets list of device classes.
+get|GetDevice|GET /device/class/{id}|Gets information about device class and its equipment.
+insert|ManageDeviceClass|POST /device/class|Creates new device class.
+update|ManageDeviceClass|PUT /device/class/{id}|Updates an existing device class.
+delete|ManageDeviceClass|DELETE /device/class/{id}|Deletes an existing device class.
 
 ## Operational Data
