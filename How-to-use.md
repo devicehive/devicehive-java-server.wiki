@@ -1,13 +1,13 @@
 The DeviceHive Server is the central part of the framework which allows different components to interact with each other. The API provides access to information about registered components in the system, and allows them to exchange messages in real time.
 ## Contents
-* [Metadata](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#metadata)
-
+1. [Metadata](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#metadata)
     1. [User](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#user)
     2. [Network](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#network)
     3. [Device](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#device)
     4. [Device Class](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#device-class)
-
-* [Operational Data](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#operational-data)
+2. [Operational Data](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#operational-data)
+    1. [REST](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#rest)
+    2. [Websockets](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#websockets)
 
 ## Metadata
 DeviceHive Metadata is the information about users, networks of devices, and the specific devices within these networks. This data can be accessed and modified via the REST api.
