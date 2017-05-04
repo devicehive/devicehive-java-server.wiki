@@ -96,4 +96,15 @@ insert|ManageDeviceClass|POST /device/class|Creates new device class.
 update|ManageDeviceClass|PUT /device/class/{id}|Updates an existing device class.
 delete|ManageDeviceClass|DELETE /device/class/{id}|Deletes an existing device class.
 
+#### Resource Representation
+
+name | value 
+-----|-------
+id | (integer, optional)
+name | (string)
+isPermanent | (boolean, optional)
+data | (JsonStringWrapper, optional)
+entityVersion | (integer, optional)
+equipment | (Array[DeviceClassEquipmentVO], optional)
+
 ## Operational Data
