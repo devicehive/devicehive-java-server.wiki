@@ -2,6 +2,23 @@ The DeviceHive Server is the central part of the framework which allows differen
 
 ## Metadata
 DeviceHive Metadata is the information about users, networks of devices, and the specific devices within these networks. This data can be accessed and modified via the REST api.
+* User: represents a user with credentials and API access rights (client or administrator).
+* Network: represents an isolation entity that encapsulates multiple devices with controlled access.
+* Device: represents a unit that runs microcode.
+* Device Class: represents an entity that holds all meta-information about particular type of devices.
+
+### User
+
+| Method | Authorization | Uri	| Description |
+|--------|---------------|------|-------------|
+| list | Administrator or Key (ManageUser) | GET /user | Gets list of users. |
+| get | User or Key (GetCurrentUser) | GET /user/{id}| Gets information about user and its assigned networks. Only administrators are allowed to get information about any user. User-level accounts can only retrieve information about themselves. |
+| insert | Administrator or Key (ManageUser) | POST /user | Creates new user. |
+| update | User or Key (UpdateCurrentUser) | PUT /user/{id} | Updates an existing user.Only administrators are allowed to update any property of any user. User-level accounts can only change their own password in case:They already have a password.They provide a valid current password in the 'oldPassword' property. |
+| delete | Administrator or Key (ManageUser) | DELETE /user/{id} | Deletes an existing user. |
+| getNetwork | Administrator or Key (ManageUser) | GET /user/{id}/network/{networkId} | Gets information about user/network association. |
+| assignNetwork | Administrator or Key (ManageUser) | PUT /user/{id}/network/{networkId} | Associates network with the user. |
+| unassignNetwork | Administrator or Key (ManageUser) | DELETE /user/{id}/network/{networkId} | Removes association between network and user. |
 
 
 ## Operational Data
