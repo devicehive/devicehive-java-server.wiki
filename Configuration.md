@@ -1,4 +1,5 @@
 In DeviceHive, configuration options are stored in a separate table in the database. This configuration can be updated by editing fields in the database or with the following REST call:  
+
 ``PUT /configuration/{name}``
 
 DeviceHive provides the following configuration options:
