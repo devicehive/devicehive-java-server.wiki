@@ -118,6 +118,12 @@ equipment | (Array[DeviceClassEquipmentVO], optional)
 
 ## Operational Data
 
+Operational data is created in real time and translated between devices and servers. It is required for the proper functioning of the IoT network. Operational data consists of Notifications and Commands. 
+
+Notifications are units of information dispatched from devices.
+
+Commands are sent to devices and typically mean some command that is to be executed by the device.
+
 ### REST
 
 ### Websockets
