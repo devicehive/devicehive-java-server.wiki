@@ -23,36 +23,31 @@ DeviceHive Metadata is the information about users, networks of devices, and the
 | unassignNetwork | Administrator or Key (ManageUser) | DELETE /user/{id}/network/{networkId} | Removes association between network and user. |
 
 #### Resource Representation
-id (integer, optional),
-
-login (string),
-
-passwordHash (string, optional),
-
-passwordSalt (string, optional),
-
-loginAttempts (integer, optional),
-
-role (string, optional) = ['ADMIN', 'CLIENT'],
-
-status (string, optional) = ['ACTIVE', 'LOCKED_OUT', 'DISABLED', 'DELETED'],
-
-lastLogin (string, optional),
-
-googleLogin (string, optional),
-
-facebookLogin (string, optional),
-
-githubLogin (string, optional),
-
-data (JsonStringWrapper, optional),
-
-admin (boolean, optional)
+|name | value |
+|-----|-------|
+| id | (integer, optional) |
+| login | (string) |
+| passwordHash | (string, optional) |
+| passwordSalt | (string, optional) |
+| loginAttempts | (integer, optional) |
+| role | (string, optional) = ['ADMIN', 'CLIENT'] |
+| status | (string, optional) = ['ACTIVE', 'LOCKED_OUT', 'DISABLED', 'DELETED'] |
+| lastLogin | (string, optional) |
+| googleLogin | (string, optional) |
+| facebookLogin | (string, optional) |
+| githubLogin | (string, optional) |
+| data | (JsonStringWrapper, optional) |
+| admin | (boolean, optional) |
 
 
 ### Network
-| Method | Authorization | Uri	| Description |
-|--------|---------------|------|-------------|
+| Method | Authorization                        | Uri                  | Description                                                                                    |
+|--------|--------------------------------------|----------------------|---------------------------------------|
+| list   | Administrator or Key (GetNetwork)    | GET /network         | Gets list of device networks. The result list is limited to networks the client has access to. |
+| get    | Administrator or Key (GetNetwork)    | GET /network/{id}    | Gets information about device network and its devices.                                         |
+| insert | Administrator or Key (ManageNetwork) | POST /network        | Creates new device network.                                                                    |
+| update | Administrator or Key (ManageNetwork) | PUT /network/{id}    | Updates an existing device network.                                                            |
+| delete | Administrator or Key (ManageNetwork) | DELETE /network/{id} | Deletes an existing device network.                                                            |
 
 
 ## Operational Data
