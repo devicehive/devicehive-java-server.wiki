@@ -1,13 +1,4 @@
 The DeviceHive Server is the central part of the framework which allows different components to interact with each other. The API provides access to information about registered components in the system, and allows them to exchange messages in real time.
-## Contents
-1. [Metadata](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#metadata)
-    1. [User](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#user)
-    2. [Network](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#network)
-    3. [Device](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#device)
-    4. [Device Class](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#device-class)
-2. [Operational Data](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#operational-data)
-    1. [REST](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#rest)
-    2. [Websockets](https://github.com/devicehive/devicehive-java-server/wiki/How-to-use#websockets)
 
 ## Metadata
 DeviceHive Metadata is the information about users, networks of devices, and the specific devices within these networks. This data can be accessed and modified via the REST api.
@@ -61,14 +52,14 @@ Creates new user.
 
 |Type|Name|Description|Schema|
 |---|---|---|---|
-|**Body**|**body**  <br>*required*|User body|[UserUpdate](#userupdate)|
+|**Body**|**body**  <br>*required*|User body|UserUpdate|
 
 
 ##### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**201**|If successful, this method returns a User resource in the response body.|[UserVO](#uservo)|
+|**201**|If successful, this method returns a User resource in the response body.|UserVO|
 |**400**|If request is malformed|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -449,6 +440,178 @@ Represents an isolation entity that encapsulates multiple devices with controlle
 | name | (string) |
 | description | (string, optional) |
 | entityVersion | (integer, optional) |
+
+<a name="insert"></a>
+#### Create network
+```
+POST /network
+```
+
+
+##### Description
+Creates new device network.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Body**|**body**  <br>*required*|Network body|[NetworkVO](#networkvo)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**201**|If successful, this method returns a Network resource in the response body.|[NetworkVO](#networkvo)|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="list"></a>
+#### List networks
+```
+GET /network
+```
+
+
+##### Description
+Gets list of device networks the client has access to.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Query**|**name**  <br>*optional*|Filter by network name.|string||
+|**Query**|**namePattern**  <br>*optional*|Filter by network name pattern.|string||
+|**Query**|**skip**  <br>*optional*|Number of records to skip from the result list.|integer (int32)|`0`|
+|**Query**|**sortField**  <br>*optional*|Result list sort field.|enum (ID, Name)||
+|**Query**|**sortOrder**  <br>*optional*|Result list sort order.|enum (ASC, DESC)||
+|**Query**|**take**  <br>*optional*|Number of records to take from the result list.|integer (int32)|`20`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns array of Network resources in the response body.|< [NetworkVO](#networkvo) > array|
+|**400**|If request parameters invalid|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="get"></a>
+#### Get network
+```
+GET /network/{id}
+```
+
+
+##### Description
+Gets information about device network and its devices.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|Network identifier.|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns a Network resource in the response body.|[NetworkVO](#networkvo)|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If network not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="update"></a>
+#### Update network
+```
+PUT /network/{id}
+```
+
+
+##### Description
+Updates an existing device network.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|Network identifier.|integer (int64)|
+|**Body**|**body**  <br>*required*|Network body|[NetworkUpdate](#networkupdate)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|If successful, this method returns an empty response body.|No Content|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="delete"></a>
+#### Delete network
+```
+DELETE /network/{id}
+```
+
+
+##### Description
+Deletes an existing device network.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|Network identifier.|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|If successful, this method returns an empty response body.|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If network not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
 
 ### Device
 
