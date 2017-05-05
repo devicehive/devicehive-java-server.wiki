@@ -99,14 +99,14 @@ Creates new user.
 
 |Type|Name|Description|Schema|
 |---|---|---|---|
-|**Body**|**body**  <br>*required*|User body|UserUpdate|
+|**Body**|**body**  <br>*required*|User body|User|
 
 
 ##### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**201**|If successful, this method returns a User resource in the response body.|UserVO|
+|**201**|If successful, this method returns a User resource in the response body.|User|
 |**400**|If request is malformed|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -151,7 +151,7 @@ Gets list of users.
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns array of User resources in the response body.|< [UserVO](#uservo) > array|
+|**200**|If successful, this method returns array of User resources in the response body.|< User > array|
 |**400**|If request parameters invalid|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -182,7 +182,7 @@ Get information about the current user.
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns a User resource in the response body.|[UserVO](#uservo)|
+|**200**|If successful, this method returns a User resource in the response body.|User|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
 |**409**|If user is not signed in|No Content|
@@ -216,7 +216,7 @@ Only administrators are allowed to update any property of any user. User-level a
 
 |Type|Name|Description|Schema|
 |---|---|---|---|
-|**Body**|**body**  <br>*required*|User body|[UserUpdate](#userupdate)|
+|**Body**|**body**  <br>*required*|User body|User|
 
 
 ##### Responses
@@ -262,7 +262,7 @@ Only administrators are allowed to get information about any user. User-level ac
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns a User resource in the response body.|[UserVO](#uservo)|
+|**200**|If successful, this method returns a User resource in the response body.|User|
 |**400**|If request is malformed|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -291,7 +291,7 @@ PUT /user/{id}
 |Type|Name|Description|Schema|
 |---|---|---|---|
 |**Path**|**id**  <br>*required*|User identifier.|integer (int64)|
-|**Body**|**body**  <br>*required*|User body|[UserUpdate](#userupdate)|
+|**Body**|**body**  <br>*required*|User body|User|
 
 
 ##### Responses
@@ -372,7 +372,7 @@ Gets information about user/network association.
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns a Network resource in the response body.|[NetworkVO](#networkvo)|
+|**200**|If successful, this method returns a Network resource in the response body.|Network|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
 |**404**|If user or network not found|No Content|
@@ -503,14 +503,14 @@ Creates new device network.
 
 |Type|Name|Description|Schema|
 |---|---|---|---|
-|**Body**|**body**  <br>*required*|Network body|[NetworkVO](#networkvo)|
+|**Body**|**body**  <br>*required*|Network body|Network|
 
 
 ##### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**201**|If successful, this method returns a Network resource in the response body.|[NetworkVO](#networkvo)|
+|**201**|If successful, this method returns a Network resource in the response body.|Network|
 |**400**|If request is malformed|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -548,7 +548,7 @@ Gets list of device networks the client has access to.
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns array of Network resources in the response body.|< [NetworkVO](#networkvo) > array|
+|**200**|If successful, this method returns array of Network resources in the response body.|< Network > array|
 |**400**|If request parameters invalid|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -581,7 +581,7 @@ Gets information about device network and its devices.
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns a Network resource in the response body.|[NetworkVO](#networkvo)|
+|**200**|If successful, this method returns a Network resource in the response body.|Network|
 |**400**|If request is malformed|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -609,7 +609,7 @@ Updates an existing device network.
 |Type|Name|Description|Schema|
 |---|---|---|---|
 |**Path**|**id**  <br>*required*|Network identifier.|integer (int64)|
-|**Body**|**body**  <br>*required*|Network body|[NetworkUpdate](#networkupdate)|
+|**Body**|**body**  <br>*required*|Network body|Network|
 
 
 ##### Responses
@@ -716,7 +716,7 @@ Gets list of devices.
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns array of Device resources in the response body.|< [DeviceVO](#devicevo) > array|
+|**200**|If successful, this method returns array of Device resources in the response body.|< Device > array|
 |**400**|If request parameters invalid|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -787,7 +787,7 @@ Registers or updates a device. For initial device registration, only 'name' and 
 |Type|Name|Description|Schema|
 |---|---|---|---|
 |**Path**|**id**  <br>*required*|Device unique identifier.|string|
-|**Body**|**body**  <br>*required*|Device body|[DeviceUpdate](#deviceupdate)|
+|**Body**|**body**  <br>*required*|Device body|Device|
 
 
 ##### Responses
@@ -874,7 +874,7 @@ parameters: current equipment state
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns an array of DeviceEquipment resources in the response body.|< [DeviceEquipmentVO](#deviceequipmentvo) > array|
+|**200**|If successful, this method returns an array of DeviceEquipment resources in the response body.|< DeviceEquipment > array|
 |**400**|If request is malformed|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -914,7 +914,7 @@ Gets current state of device equipment by code.
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns a DeviceEquipment resource in the response body.|[DeviceEquipmentVO](#deviceequipmentvo)|
+|**200**|If successful, this method returns a DeviceEquipment resource in the response body.|DeviceEquipment|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
 |**404**|If device or equipment is not found.|No Content|
@@ -969,14 +969,14 @@ Creates new device class.
 
 |Type|Name|Description|Schema|
 |---|---|---|---|
-|**Body**|**body**  <br>*required*|Device class body|[DeviceClassWithEquipmentVO](#deviceclasswithequipmentvo)|
+|**Body**|**body**  <br>*required*|Device class body|DeviceClass|
 
 
 ##### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**201**|If successful, this method returns a DeviceClass resource in the response body.|[DeviceClassWithEquipmentVO](#deviceclasswithequipmentvo)|
+|**201**|If successful, this method returns a DeviceClass resource in the response body.|DeviceClass|
 |**400**|If request is malformed|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions or device class with same name exists.|No Content|
@@ -1019,7 +1019,7 @@ Gets list of device classes.
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns array of DeviceClass resources in the response body.|< [DeviceClassWithEquipmentVO](#deviceclasswithequipmentvo) > array|
+|**200**|If successful, this method returns array of DeviceClass resources in the response body.|< DeviceClass> array|
 |**400**|If request parameters invalid|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -1051,14 +1051,14 @@ Creates equipment
 |Type|Name|Description|Schema|
 |---|---|---|---|
 |**Path**|**deviceClassId**  <br>*required*|Device class {id}|integer (int64)|
-|**Body**|**body**  <br>*required*|Equipment body|[DeviceClassEquipmentVO](#deviceclassequipmentvo)|
+|**Body**|**body**  <br>*required*|Equipment body|DeviceClassEquipment|
 
 
 ##### Responses
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**201**|Equipment successfully created|[DeviceClassEquipmentVO](#deviceclassequipmentvo)|
+|**201**|Equipment successfully created|DeviceClassEquipment|
 |**400**|Invalid request parameters|No Content|
 |**403**|Duplicate equipment entry with code = {code} for device class with id :{id}|No Content|
 |**404**|Device Class with current id Not Found|No Content|
@@ -1092,7 +1092,7 @@ Returns equipment by device class id and equipment id
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|Equipment was found|[DeviceClassEquipmentVO](#deviceclassequipmentvo)|
+|**200**|Equipment was found|DeviceClassEquipment|
 |**404**|If equipment not found|No Content|
 
 
@@ -1216,7 +1216,7 @@ Updates an existing device class.
 |Type|Name|Description|Schema|
 |---|---|---|---|
 |**Path**|**id**  <br>*required*|Device class identifier.|integer (int64)|
-|**Body**|**body**  <br>*required*|Device class body|[DeviceClassUpdate](#deviceclassupdate)|
+|**Body**|**body**  <br>*required*|Device class body|DeviceClass|
 
 
 ##### Responses
