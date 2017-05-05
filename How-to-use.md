@@ -126,4 +126,24 @@ Commands are sent to devices and typically mean some command that is to be execu
 
 ### REST
 
+#### Device Notification
+Method|Authorization|Uri|Description
+-----|-----|-----|-----
+query|GetDeviceNotification|GET /device/{deviceGuid}/notification|Returns notifications by provided parameters.
+get|GetDeviceNotification|GET /device/{deviceGuid}/notification/{id}|Returns notification by device guid and notification id
+insert|CreateDeviceNotification|POST /device/{deviceGuid}/notification|Creates new device notification.
+poll|GetDeviceNotification|GET /device/{deviceGuid}/notification/poll|Polls new notifications for specific device. This method returns all device notifications that were created after specified timestamp.
+pollMany|GetDeviceNotification|GET /device/notification/poll|Polls new device notifications. This method returns all device notifications that were created after specified timestamp.
+
+#### Device Command
+Method|Authorization|Uri|Description
+-----|-----|-----|-----
+query|GetDeviceCommand|GET /device/{deviceGuid}/command|Queries device commands.
+get|GetDeviceCommand|GET /device/{deviceGuid}/command/{id}|Gets information about device command.
+insert|CreateDeviceCommand|POST /device/{deviceGuid}/command|Creates new device command.
+update|UpdateDeviceCommand|PUT /device/{deviceGuid}/command/{id}|Updates an existing device command.
+poll|GetDeviceCommand|GET /device/{deviceGuid}/command/poll|Returns all device commands that were created after specified timestamp for specific device.
+wait|GetDeviceCommand|GET /device/{deviceGuid}/command/{id}/poll| Wait for a command to be processed
+pollMany|GetDeviceCommand|GET /device/command/poll|Polls new device commands.
+
 ### Websockets
