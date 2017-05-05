@@ -1,1 +1,1 @@
-Work in progress
+For convenience, DeviceHive supports an optional Javascript Admin Dashboard to manage the server and devices.
