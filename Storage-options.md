@@ -12,11 +12,11 @@ Once Riak is up and running, download DH sources and build with the riak profile
 
 Next, you will need to install the custom MapReduce scripts and configurations provided with DH. This should be executed from the machine that is running Riak.
 
-`./devicehive-riak-dao/src/main/resources/map-reduce/install.sh`
+`./${devicehive-java-server-directory}/devicehive-riak-dao/src/main/resources/map-reduce/install.sh`
 
 Finally, you will need to init the database schema and import default initial data. This should be executed from the machine that is running Riak.
 
-`./devicehive-riak-dao/src/main/resources/riak-initial-data.sh`
+`./${devicehive-java-server-directory}/devicehive-riak-dao/src/main/resources/riak-initial-data.sh`
 
 Once the script successfully finishes, you can start the DH server. 
 
@@ -24,11 +24,11 @@ Start Zookeeper and Apache Kafka brokers as explained at official documentation 
 
 To start the server itself, you have to start the backend and the frontend. To do this, first run following command:
 
-java -jar ${devicehive-java-server-directory}/devicehive-backend/target/devicehive-backend-<version>-boot.jar
+`java -jar ${devicehive-java-server-directory}/devicehive-backend/target/devicehive-backend-<version>-boot.jar`
 
 Wait for the application to start, then run:
 
-java -jar ${devicehive-java-server-directory}/devicehive-frontend/target/devicehive-frontend-<version>-boot.jar
+`java -jar ${devicehive-java-server-directory}/devicehive-frontend/target/devicehive-frontend-<version>-boot.jar`
 
 This will start embedded undertow application server on default port 8080 and deploy DeviceHive application.
 
