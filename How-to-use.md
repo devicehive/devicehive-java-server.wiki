@@ -16,18 +16,18 @@ DeviceHive Metadata is the information about users, networks of devices, and the
 
 Represents a user with credentials and API access rights (client or administrator). Administrators automatically have all possible API access rights.
 
-| Method | Authorization | Uri	| Description |
-|--------|---------------|------|-------------|
-| list | ManageUser | GET /user | Gets list of users. |
-| get | GetCurrentUser | GET /user/{id}| Gets information about user and its assigned networks. Only administrators are allowed to get information about any user. User-level accounts can only retrieve information about themselves. |
-| insert |ManageUser | POST /user | Creates new user. |
-| update | UpdateCurrentUser | PUT /user/{id} | Updates an existing user. Only administrators are allowed to update any property of any user. User-level accounts can only change their own password. They provide a valid current password in the 'oldPassword' property. |
-| delete | ManageUser | DELETE /user/{id} | Deletes an existing user. |
-| getCurrent | GetCurrentUser)| GET /user/current | Get information about the current user. |
-| updateCurrentUser | UpdateCurrentUser | PUT /user/current | Updates an existing user. Only administrators are allowed to update any property of any user. User-level accounts can only change their own password| 
-| getNetwork |ManageUser |GET /user/{id}/network/{networkId}| Gets information about user/network association. |
-| assignNetwork | ManageUser|PUT /user/{id}/network/{networkId}| Associates network with the user. |
-| unassignNetwork | ManageUser|DELETE /user/{id}/network/{networkId}| Removes association between network and user. |
+| Method | Authorization | Uri	|
+|--------|---------------|------|
+| list | ManageUser | GET /user |
+| get | GetCurrentUser | GET /user/{id}|
+| insert |ManageUser | POST /user |
+| update | UpdateCurrentUser | PUT /user/{id} | 
+| delete | ManageUser | DELETE /user/{id} | 
+| getCurrent | GetCurrentUser)| GET /user/current | 
+| updateCurrentUser | UpdateCurrentUser | PUT /user/current |
+| getNetwork |ManageUser |GET /user/{id}/network/{networkId}| 
+| assignNetwork | ManageUser|PUT /user/{id}/network/{networkId}| 
+| unassignNetwork | ManageUser|DELETE /user/{id}/network/{networkId}| 
 
 #### Resource Representation
 |name | value |
@@ -51,13 +51,13 @@ Represents a user with credentials and API access rights (client or administrato
 
 Represents an isolation entity that encapsulates multiple devices with controlled access.
 
-| Method | Authorization                        | Uri                  | Description                  |       
-|--------|--------------------------------------|----------------------|---------------------------------------|
-| list   | GetNetwork   | GET /network         | Gets list of device networks. The result list is limited to networks the client has access to. |
-| get    |GetNetwork| GET /network/{id}    | Gets information about device network and its devices.                                         |
-| insert | ManageNetwork| POST /network        | Creates new device network.                                                                    |
-| update | ManageNetwork | PUT /network/{id}    | Updates an existing device network.                                                            |
-| delete | ManageNetwork | DELETE /network/{id} | Deletes an existing device network.                                                            |
+| Method | Authorization                        | Uri                  |     
+|--------|--------------------------------------|----------------------|
+| list   | GetNetwork   | GET /network         | 
+| get    |GetNetwork| GET /network/{id}    | 
+| insert | ManageNetwork| POST /network        | 
+| update | ManageNetwork | PUT /network/{id}    | 
+| delete | ManageNetwork | DELETE /network/{id} | 
 
 #### Resource Representation
 |name | value |
@@ -72,14 +72,14 @@ Represents an isolation entity that encapsulates multiple devices with controlle
 
 Represents a unit that runs microcode.
 
-Method|Authorization|Uri|Description
------|-----|-----|-----
-list|GetDevice|GET /device|Gets list of devices.
-get|GetDevice|GET /device/{id}|Gets information about device.
-register|RegisterDevice|PUT /device/{id}|Registers or updates a device. For initial device registration, only 'name' and 'deviceClass' properties are required.
-delete|RegisterDevice|DELETE /device/{id}|Deletes an existing device.
-equipment|GetDeviceState|GET /device/{id}/equipment|Gets current state of device equipment.
-equipmentByCode| GetDeviceState| GET /device/{id}/equipment/{code}| Gets current state of device equipment by code.
+Method|Authorization|Uri
+-----|-----|-----
+list|GetDevice|GET /device
+get|GetDevice|GET /device/{id}
+register|RegisterDevice|PUT /device/{id}
+delete|RegisterDevice|DELETE /device/{id}
+equipment|GetDeviceState|GET /device/{id}/equipment
+equipmentByCode| GetDeviceState| GET /device/{id}/equipment/{code}
 
 #### Resource Representation
 
@@ -97,13 +97,13 @@ isBlocked | (boolean, optional)
 
 Represents an entity that holds all meta-information about particular type of devices.
 
-Method|Authorization|Uri|Description
------|-----|-----|-----
-list|ManageDeviceClass|GET /device/class|Gets list of device classes.
-get|GetDevice|GET /device/class/{id}|Gets information about device class and its equipment.
-insert|ManageDeviceClass|POST /device/class|Creates new device class.
-update|ManageDeviceClass|PUT /device/class/{id}|Updates an existing device class.
-delete|ManageDeviceClass|DELETE /device/class/{id}|Deletes an existing device class.
+Method|Authorization|Uri
+-----|-----|-----
+list|ManageDeviceClass|GET /device/class
+get|GetDevice|GET /device/class/{id}
+insert|ManageDeviceClass|POST /device/class
+update|ManageDeviceClass|PUT /device/class/{id}
+delete|ManageDeviceClass|DELETE /device/class/{id}
 
 #### Resource Representation
 
