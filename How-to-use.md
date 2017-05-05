@@ -46,6 +46,388 @@ Represents a user with credentials and API access rights (client or administrato
 | data | (JsonStringWrapper, optional) |
 | admin | (boolean, optional) |
 
+<a name="insertuser"></a>
+#### Create user
+```
+POST /user
+```
+
+
+##### Description
+Creates new user.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Body**|**body**  <br>*required*|User body|[UserUpdate](#userupdate)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**201**|If successful, this method returns a User resource in the response body.|[UserVO](#uservo)|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="list"></a>
+#### List users
+```
+GET /user
+```
+
+
+##### Description
+Gets list of users.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Query**|**login**  <br>*optional*|Filter by user login.|string||
+|**Query**|**loginPattern**  <br>*optional*|Filter by user login pattern.|string||
+|**Query**|**role**  <br>*optional*|Filter by user role. 0 is Administrator, 1 is Client.|integer (int32)||
+|**Query**|**skip**  <br>*optional*|Number of records to skip from the result list.|integer (int32)|`0`|
+|**Query**|**sortField**  <br>*optional*|Result list sort field.|enum (ID, Login)||
+|**Query**|**sortOrder**  <br>*optional*|Result list sort order. Available values are ASC and DESC.|enum (ASC, DESC)||
+|**Query**|**status**  <br>*optional*|Filter by user status. 0 is Active, 1 is Locked Out, 2 is Disabled.|integer (int32)||
+|**Query**|**take**  <br>*optional*|Number of records to take from the result list.|integer (int32)|`20`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns array of User resources in the response body.|< [UserVO](#uservo) > array|
+|**400**|If request parameters invalid|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="getcurrent"></a>
+#### Get current user
+```
+GET /user/current
+```
+
+
+##### Description
+Get information about the current user.
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns a User resource in the response body.|[UserVO](#uservo)|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**409**|If user is not signed in|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="updatecurrentuser"></a>
+#### Update current user
+```
+PUT /user/current
+```
+
+
+##### Description
+Updates an existing user. 
+Only administrators are allowed to update any property of any user. User-level accounts can only change their own password in case:
+1. They already have a password.
+2. They provide a valid current password in the 'oldPassword' property.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Body**|**body**  <br>*required*|User body|[UserUpdate](#userupdate)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|If successful, this method returns an empty response body.|No Content|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="getuser"></a>
+#### Get user
+```
+GET /user/{id}
+```
+
+
+##### Description
+Gets information about user and its assigned networks.
+Only administrators are allowed to get information about any user. User-level accounts can only retrieve information about themselves.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|User identifier.|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns a User resource in the response body.|[UserVO](#uservo)|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If user is not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="updateuser"></a>
+#### Update user
+```
+PUT /user/{id}
+```
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|User identifier.|integer (int64)|
+|**Body**|**body**  <br>*required*|User body|[UserUpdate](#userupdate)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**404**|If user not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="deleteuser"></a>
+#### Delete user
+```
+DELETE /user/{id}
+```
+
+
+##### Description
+Deletes an existing user.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|User identifier.|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|If successful, this method returns an empty response body.|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If access key is not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="getnetwork"></a>
+#### Get user's network
+```
+GET /user/{id}/network/{networkId}
+```
+
+
+##### Description
+Gets information about user/network association.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|User identifier.|integer (int64)|
+|**Path**|**networkId**  <br>*required*|Network identifier.|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns a Network resource in the response body.|[NetworkVO](#networkvo)|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If user or network not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="assignnetwork"></a>
+#### Assign network
+```
+PUT /user/{id}/network/{networkId}
+```
+
+
+##### Description
+Associates network with the user.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|User identifier.|integer (int64)|
+|**Path**|**networkId**  <br>*required*|Network identifier.|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|If successful, this method returns an empty response body.|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If user or network not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="unassignnetwork"></a>
+#### Unassign network
+```
+DELETE /user/{id}/network/{networkId}
+```
+
+
+##### Description
+Removes association between network and user.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|User identifier.|integer (int64)|
+|**Path**|**networkId**  <br>*required*|Network identifier.|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|If successful, this method returns an empty response body.|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If user or network not found.|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
 
 ### Network
 
