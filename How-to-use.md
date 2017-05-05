@@ -638,6 +638,252 @@ network | (NetworkVO, optional)
 deviceClass | (DeviceClassVO, optional)
 isBlocked | (boolean, optional)
 
+<a name="list"></a>
+#### List devices
+```
+GET /device
+```
+
+
+##### Description
+Gets list of devices.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Query**|**deviceClassId**  <br>*optional*|Filter by associated device class identifier.|integer (int64)||
+|**Query**|**deviceClassName**  <br>*optional*|Filter by associated device class name.|string||
+|**Query**|**name**  <br>*optional*|Filter by device name.|string||
+|**Query**|**namePattern**  <br>*optional*|Filter by device name pattern.|string||
+|**Query**|**networkId**  <br>*optional*|Filter by associated network identifier.|integer (int64)||
+|**Query**|**networkName**  <br>*optional*|Filter by associated network name.|string||
+|**Query**|**skip**  <br>*optional*|Number of records to skip from the result list.|integer (int32)|`0`|
+|**Query**|**sortField**  <br>*optional*|Result list sort field.|enum (Name, Status, Network, DeviceClass)||
+|**Query**|**sortOrder**  <br>*optional*|Result list sort order.|enum (ASC, DESC)||
+|**Query**|**take**  <br>*optional*|Number of records to take from the result list.|integer (int32)|`20`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns array of Device resources in the response body.|< [DeviceVO](#devicevo) > array|
+|**400**|If request parameters invalid|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="get"></a>
+#### Get device
+```
+GET /device/{id}
+```
+
+
+##### Description
+Gets information about device.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|Device unique identifier.|string|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns a Device resource in the response body.|No Content|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If device is not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="register"></a>
+#### Register device
+```
+PUT /device/{id}
+```
+
+
+##### Description
+Registers or updates a device. For initial device registration, only 'name' and 'deviceClass' properties are required.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|Device unique identifier.|string|
+|**Body**|**body**  <br>*required*|Device body|[DeviceUpdate](#deviceupdate)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|If successful, this method returns an empty response body.|No Content|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="delete"></a>
+#### Delete device
+```
+DELETE /device/{id}
+```
+
+
+##### Description
+Deletes an existing device.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|Device unique identifier.|string|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|If successful, this method returns an empty response body.|No Content|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If device is not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="equipment"></a>
+#### Get device's equipment
+```
+GET /device/{id}/equipment
+```
+
+
+##### Description
+Gets current state of device equipment.
+The equipment state is tracked by framework and it could be updated by sending 'equipment' notification with the following parameters:
+equipment: equipment code
+parameters: current equipment state
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|Device unique identifier.|string|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns an array of DeviceEquipment resources in the response body.|< [DeviceEquipmentVO](#deviceequipmentvo) > array|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If device is not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="equipmentbycode"></a>
+#### Get current state of equipment
+```
+GET /device/{id}/equipment/{code}
+```
+
+
+##### Description
+Gets current state of device equipment by code.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**code**  <br>*required*|Equipment code.|string|
+|**Path**|**id**  <br>*required*|Device unique identifier.|string|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns a DeviceEquipment resource in the response body.|[DeviceEquipmentVO](#deviceequipmentvo)|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If device or equipment is not found.|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+
 ### Device Class
 
 Represents an entity that holds all meta-information about particular type of devices.
@@ -660,6 +906,331 @@ isPermanent | (boolean, optional)
 data | (JsonStringWrapper, optional)
 entityVersion | (integer, optional)
 equipment | (Array[DeviceClassEquipmentVO], optional)
+
+<a name="insertdeviceclass"></a>
+#### Create device class
+```
+POST /device/class
+```
+
+
+##### Description
+Creates new device class.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Body**|**body**  <br>*required*|Device class body|[DeviceClassWithEquipmentVO](#deviceclasswithequipmentvo)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**201**|If successful, this method returns a DeviceClass resource in the response body.|[DeviceClassWithEquipmentVO](#deviceclasswithequipmentvo)|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions or device class with same name exists.|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="getdeviceclasslist"></a>
+#### List device classes
+```
+GET /device/class
+```
+
+
+##### Description
+Gets list of device classes.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Query**|**name**  <br>*optional*|Filter by device class name.|string||
+|**Query**|**namePattern**  <br>*optional*|Filter by device class name pattern.|string||
+|**Query**|**skip**  <br>*optional*|Number of records to skip from the result list.|integer (int32)|`0`|
+|**Query**|**sortField**  <br>*optional*|Result list sort field.|enum (ID, Name)||
+|**Query**|**sortOrder**  <br>*optional*|Result list sort order.|enum (ASC, DESC)||
+|**Query**|**take**  <br>*optional*|Number of records to take from the result list.|integer (int32)|`20`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns array of DeviceClass resources in the response body.|< [DeviceClassWithEquipmentVO](#deviceclasswithequipmentvo) > array|
+|**400**|If request parameters invalid|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="insertequipment"></a>
+#### Create equipment
+```
+POST /device/class/{deviceClassId}/equipment
+```
+
+
+##### Description
+Creates equipment
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**deviceClassId**  <br>*required*|Device class {id}|integer (int64)|
+|**Body**|**body**  <br>*required*|Equipment body|[DeviceClassEquipmentVO](#deviceclassequipmentvo)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**201**|Equipment successfully created|[DeviceClassEquipmentVO](#deviceclassequipmentvo)|
+|**400**|Invalid request parameters|No Content|
+|**403**|Duplicate equipment entry with code = {code} for device class with id :{id}|No Content|
+|**404**|Device Class with current id Not Found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="getequipment"></a>
+#### Get equipment
+```
+GET /device/class/{deviceClassId}/equipment/{id}
+```
+
+
+##### Description
+Returns equipment by device class id and equipment id
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**deviceClassId**  <br>*required*|Device class id|integer (int64)|
+|**Path**|**id**  <br>*required*|Equipment id|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|Equipment was found|[DeviceClassEquipmentVO](#deviceclassequipmentvo)|
+|**404**|If equipment not found|No Content|
+
+
+<a name="updateequipment"></a>
+#### Update equipment
+```
+PUT /device/class/{deviceClassId}/equipment/{id}
+```
+
+
+##### Description
+Updates equipment. Returns empty body if equipment updated.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**deviceClassId**  <br>*required*|Device class id|integer (int64)|
+|**Path**|**id**  <br>*required*|Equipment id|integer (int64)|
+|**Body**|**body**  <br>*required*|Equipment body|[EquipmentUpdate](#equipmentupdate)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|Equipment successfully updated|No Content|
+|**404**|If equipment not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="deleteequipment"></a>
+#### Delete equipment
+```
+DELETE /device/class/{deviceClassId}/equipment/{id}
+```
+
+
+##### Description
+Deletes equipment
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**deviceClassId**  <br>*required*|Device class id|integer (int64)|
+|**Path**|**id**  <br>*required*|Equipment id|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|Equipment successfully deleted|No Content|
+|**404**|If equipment not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="getdeviceclass"></a>
+#### Get device class
+```
+GET /device/class/{id}
+```
+
+
+##### Description
+Gets information about device class and its equipment.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|Device class identifier.|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns a DeviceClass resource in the response body.|[DeviceClassWithEquipmentVO](#deviceclasswithequipmentvo)|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If device class not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="updatedeviceclass"></a>
+#### Update device class
+```
+PUT /device/class/{id}
+```
+
+
+##### Description
+Updates an existing device class.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|Device class identifier.|integer (int64)|
+|**Body**|**body**  <br>*required*|Device class body|[DeviceClassUpdate](#deviceclassupdate)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|If successful, this method returns an empty response body.|No Content|
+|**400**|If request is malformed|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If device class is not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="deletedeviceclass"></a>
+#### Update device class
+```
+DELETE /device/class/{id}
+```
+
+
+##### Description
+Deletes an existing device class.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**id**  <br>*required*|Device class identifier.|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**204**|If successful, this method returns an empty response body.|No Content|
+|**401**|If request is not authorized|No Content|
+|**403**|If principal doesn't have permissions|No Content|
+|**404**|If access key is not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
 
 ## Operational Data
 
