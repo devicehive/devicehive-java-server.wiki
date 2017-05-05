@@ -147,3 +147,21 @@ wait|GetDeviceCommand|GET /device/{deviceGuid}/command/{id}/poll| Wait for a com
 pollMany|GetDeviceCommand|GET /device/command/poll|Polls new device commands.
 
 ### Websockets
+
+The service allows devices to exchange messages with the DeviceHive server using a single persistent connection.
+
+After connection is established, devices need to register using the device/save message, perform authentication and then start sending notifications using the notification/insert message.
+
+Devices may also subscribe to commands using the command/subscribe message and then start receiving server-originated messages about new commands.
+
+Message|Originator|Authorization|Description
+-----|-----|-----|-----
+authenticate|Device|None|Authenticates a device. After successful authentication, all subsequent messages may exclude deviceId and deviceKey parameters.
+command/subscribe|Device|Device|Subscribes the device to commands. After subscription is completed, the server will start to send command/insert messages to the connected device.
+command/unsubscribe|Device|Device|Unsubscribes the device from commands.
+command/update|Device|Device|Updates an existing device command.
+device/get|Device|Device|Gets information about the current device.
+device/save|Device|Device|Registers or updates a device.
+notification/insert|Device|Device|Creates new device notification.
+server/info|Device|None|Gets meta-information of the current API.
+srv: command/insert|Server|n/a|Notifies the device about new command.
