@@ -8,6 +8,19 @@ In order to use DeviceHive framework you must have the following components inst
 * [Maven](http://maven.apache.org/download.cgi)
 * [DeviceHiveJava source files](https://github.com/devicehive/devicehive-java-server). This is the main part of the [DeviceHive] framework
 
+Running Apache Kafka
+-----------------------
+Start Zookeeper and Apache Kafka brokers as explained at official documentation (http://kafka.apache.org/documentation.html#quickstart).
+
+If your Kafka and Zookeeper are installed on the different machines, or on non-default ports, you will have to update the server configuration. To do so, open 
+
+devicehive-backend/src/main/resources/application.properties 
+
+and 
+
+devicehive-frontend/src/main/resources/application.properties
+
+In both files, find the zookeeper.connect (zookeeper's contact point) and bootstrap.servers (list of Kafka brokers) properties and update them to the correct hostnames and ports.
 
 Build packages
 --------------
@@ -25,12 +38,6 @@ Execute following command from ${devicehive-java-server-directory}.
 `mvn clean package`
 
 If there are no errors, compilation and packaging are completed and you can go to the next step.
-
-Running Apache Kafka
------------------------
-Start Zookeeper and Apache Kafka brokers as explained at official documentation (http://kafka.apache.org/documentation.html#quickstart).
-If your Kafka brokers are installed on the different machines, please specify their hostname/ports at app.properties file.
-You need to update zookeeper.connect (zookeeper's contact point) and bootstrap.servers (list of brokers) properties.
 
 Starting database
 ---------------------
