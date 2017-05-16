@@ -12,7 +12,7 @@ Running Apache Kafka
 -----------------------
 Start Zookeeper and Apache Kafka brokers as explained at official documentation (http://kafka.apache.org/documentation.html#quickstart).
 
-If your Kafka and Zookeeper are installed on the different machines, or on non-default ports, you will have to update the server configuration. To do so, open 
+If your Kafka and Zookeeper are installed on different machines, or on non-default ports, you will have to update the server configuration. To do so, open 
 
 devicehive-backend/src/main/resources/application.properties 
 
