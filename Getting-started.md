@@ -42,7 +42,7 @@ If there are no errors, compilation and packaging are completed and you can go t
 Starting database
 ---------------------
 Download and install PostgreSQL (see https://wiki.postgresql.org/wiki/Detailed_installation_guides) 
-By default, DH expects a user with the username `postgres` and the password `12345`. You can change this in the DH configuration files.
+By default, DH expects a user with the username `postgres` and the password `12345`. You can change this in the DH configuration file (devicehive-rdbms-dao/src/main/resources/application-persistence.properties).
 
 Create database with the name `devicehive` with the `postgres` user. This user should be the owner of the database.
 
