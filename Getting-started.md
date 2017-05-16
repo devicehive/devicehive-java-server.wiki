@@ -16,11 +16,11 @@ If your Kafka and Zookeeper are installed on the different machines, or on non-d
 
 devicehive-backend/src/main/resources/application.properties 
 
-and 
-
 devicehive-frontend/src/main/resources/application.properties
 
-In both files, find the zookeeper.connect (zookeeper's contact point) and bootstrap.servers (list of Kafka brokers) properties and update them to the correct hostnames and ports.
+devicehive-shim-kafka-impl/src/main/resources/kafka.properties
+
+In all 3 files, find the zookeeper.connect (zookeeper's contact point) and bootstrap.servers (list of Kafka brokers) properties and update them to the correct hostnames and ports.
 
 Build packages
 --------------
