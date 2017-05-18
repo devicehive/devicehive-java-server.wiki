@@ -61,7 +61,7 @@ Represents a user with credentials and API access rights (client or administrato
 | insert |ManageUser | POST /user |
 | update | UpdateCurrentUser | PUT /user/{id} | 
 | delete | ManageUser | DELETE /user/{id} | 
-| getCurrent | GetCurrentUser)| GET /user/current | 
+| getCurrent | GetCurrentUser | GET /user/current | 
 | updateCurrentUser | UpdateCurrentUser | PUT /user/current |
 | getNetwork |ManageUser |GET /user/{id}/network/{networkId}| 
 | assignNetwork | ManageUser|PUT /user/{id}/network/{networkId}| 
