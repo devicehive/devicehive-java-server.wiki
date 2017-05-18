@@ -68,21 +68,18 @@ Represents a user with credentials and API access rights (client or administrato
 | unassignNetwork | ManageUser|DELETE /user/{id}/network/{networkId}| 
 
 #### Resource Representation
-|name | value |
-|-----|-------|
-| id | (integer, optional) |
-| login | (string) |
-| passwordHash | (string, optional) |
-| passwordSalt | (string, optional) |
-| loginAttempts | (integer, optional) |
-| role | (string, optional) = ['ADMIN', 'CLIENT'] |
-| status | (string, optional) = ['ACTIVE', 'LOCKED_OUT', 'DISABLED', 'DELETED'] |
-| lastLogin | (string, optional) |
-| googleLogin | (string, optional) |
-| facebookLogin | (string, optional) |
-| githubLogin | (string, optional) |
-| data | (JsonStringWrapper, optional) |
-| admin | (boolean, optional) |
+|Name|Description|Schema|
+|---|---|---|
+|**admin**  <br>*optional*|**Default** : `false`|boolean|
+|**data**  <br>*optional*||JsonStringWrapper|
+|**id**  <br>*optional*||integer (int64)|
+|**lastLogin**  <br>*optional*||string (date-time)|
+|**login**  <br>*required*|**Length** : `1 - 128`|string|
+|**loginAttempts**  <br>*optional*||integer (int32)|
+|**passwordHash**  <br>*optional*||string|
+|**passwordSalt**  <br>*optional*||string|
+|**role**  <br>*optional*||enum (ADMIN, CLIENT)|
+|**status**  <br>*optional*||enum (ACTIVE, LOCKED_OUT, DISABLED, DELETED)|
 
 <a name="insertuser"></a>
 #### Create user
