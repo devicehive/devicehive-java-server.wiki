@@ -676,7 +676,7 @@ name | value
 -----|-------
 id | (integer, optional)
 guid | (string, optional)
-name | (string, optional)
+name | (string)
 data | (JsonStringWrapper, optional)
 network | (NetworkVO, optional)
 deviceClass | (DeviceClassVO, optional)
