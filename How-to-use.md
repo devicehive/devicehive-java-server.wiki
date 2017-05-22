@@ -1286,25 +1286,406 @@ Commands are sent to devices and typically mean some command that is to be execu
 
 ### REST
 
-#### Device Notification
-Method|Authorization|Uri|Description
------|-----|-----|-----
-query|GetDeviceNotification|GET /device/{deviceGuid}/notification|Returns notifications by provided parameters.
-get|GetDeviceNotification|GET /device/{deviceGuid}/notification/{id}|Returns notification by device guid and notification id
-insert|CreateDeviceNotification|POST /device/{deviceGuid}/notification|Creates new device notification.
-poll|GetDeviceNotification|GET /device/{deviceGuid}/notification/poll|Polls new notifications for specific device. This method returns all device notifications that were created after specified timestamp.
-pollMany|GetDeviceNotification|GET /device/notification/poll|Polls new device notifications. This method returns all device notifications that were created after specified timestamp.
+### DeviceCommand
 
-#### Device Command
-Method|Authorization|Uri|Description
------|-----|-----|-----
-query|GetDeviceCommand|GET /device/{deviceGuid}/command|Queries device commands.
-get|GetDeviceCommand|GET /device/{deviceGuid}/command/{id}|Gets information about device command.
-insert|CreateDeviceCommand|POST /device/{deviceGuid}/command|Creates new device command.
-update|UpdateDeviceCommand|PUT /device/{deviceGuid}/command/{id}|Updates an existing device command.
-poll|GetDeviceCommand|GET /device/{deviceGuid}/command/poll|Returns all device commands that were created after specified timestamp for specific device.
-wait|GetDeviceCommand|GET /device/{deviceGuid}/command/{id}/poll| Wait for a command to be processed
-pollMany|GetDeviceCommand|GET /device/command/poll|Polls new device commands.
+<a name="pollmany"></a>
+#### Polls the server to get commands.
+```
+GET /device/command/poll
+```
+
+
+##### Description
+This method returns all device commands that were created after specified timestamp.
+In the case when no commands were found, the method blocks until new command is received. If no commands are received within the waitTimeout period, the server returns an empty response. In this case, to continue polling, the client should repeat the call with the same timestamp value.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Query**|**deviceGuids**  <br>*optional*|List of device GUIDs|string||
+|**Query**|**limit**  <br>*optional*|Limit number of commands|integer (int32)|`100`|
+|**Query**|**names**  <br>*optional*|Command names|string||
+|**Query**|**timestamp**  <br>*optional*|Timestamp to start from|string||
+|**Query**|**waitTimeout**  <br>*optional*|Wait timeout in seconds|integer (int64)|`30`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|successful operation|< DeviceCommand > array|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="insert"></a>
+#### Creates new device command.
+```
+POST /device/{deviceGuid}/command
+```
+
+
+##### Description
+Creates new device command, stores and returns command with generated id.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**deviceGuid**  <br>*required*|Device GUID|string|
+|**Body**|**body**  <br>*required*|Command body|DeviceCommand|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|successful operation|DeviceCommand|
+|**404**|If device not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="query"></a>
+#### Query commands.
+```
+GET /device/{deviceGuid}/command
+```
+
+
+##### Description
+Gets list of commands that has been received in specified time range.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Path**|**deviceGuid**  <br>*required*|Device GUID|string||
+|**Query**|**command**  <br>*optional*|Command name|string||
+|**Query**|**end**  <br>*optional*|End timestamp|string||
+|**Query**|**skip**  <br>*optional*|Skip param|integer (int32)|`0`|
+|**Query**|**sortField**  <br>*optional*|Sort field|string|`"timestamp"`|
+|**Query**|**sortOrder**  <br>*optional*|Sort order|string||
+|**Query**|**start**  <br>*optional*|Start timestamp|string||
+|**Query**|**status**  <br>*optional*|Command status|string||
+|**Query**|**take**  <br>*optional*|Limit param|integer (int32)|`100`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|successful operation|< DeviceCommand > array|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="poll"></a>
+#### Polls the server to get commands.
+```
+GET /device/{deviceGuid}/command/poll
+```
+
+
+##### Description
+This method returns all device commands that were created after specified timestamp.
+In the case when no commands were found, the method blocks until new command is received. If no commands are received within the waitTimeout period, the server returns an empty response. In this case, to continue polling, the client should repeat the call with the same timestamp value.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Path**|**deviceGuid**  <br>*required*|Device GUID|string||
+|**Query**|**limit**  <br>*optional*|Limit number of commands|integer (int32)|`100`|
+|**Query**|**names**  <br>*optional*|Command names|string||
+|**Query**|**timestamp**  <br>*optional*|Timestamp to start from|string||
+|**Query**|**waitTimeout**  <br>*optional*|Wait timeout in seconds|integer (int64)|`30`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|successful operation|< DeviceCommand > array|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="get"></a>
+#### Get command 
+```
+GET /device/{deviceGuid}/command/{commandId}
+```
+
+
+##### Description
+Gets command by device GUID and command id
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**commandId**  <br>*required*|Command Id|string|
+|**Path**|**deviceGuid**  <br>*required*|Device GUID|string|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|successful operation|DeviceCommand|
+|**404**|If device or command not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="update"></a>
+#### Updates an existing device command.
+```
+PUT /device/{deviceGuid}/command/{commandId}
+```
+
+
+##### Description
+Updates an existing device command.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**commandId**  <br>*required*|Command Id|integer (int64)|
+|**Path**|**deviceGuid**  <br>*required*|Device GUID|string|
+|**Body**|**body**  <br>*required*|Command body|DeviceCommand|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|successful operation|DeviceCommand|
+|**404**|If device or command not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="wait"></a>
+#### Waits for a command to be processed.
+```
+GET /device/{deviceGuid}/command/{commandId}/poll
+```
+
+
+##### Description
+Waits for a command to be processed.<br><br>This method returns a command only if it has been processed by a device.<br><br>In the case when command is not processed, the method blocks until device acknowledges command execution. If the command is not processed within the waitTimeout period, the server returns an empty response. In this case, to continue polling, the client should repeat the call.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Path**|**commandId**  <br>*required*|Command Id|string||
+|**Path**|**deviceGuid**  <br>*required*|Device GUID|string||
+|**Query**|**waitTimeout**  <br>*optional*|Wait timeout in seconds (default: 30 seconds, maximum: 60 seconds). Specify 0 to disable waiting.|integer (int64)|`30`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|successful operation|DeviceCommand|
+|**204**|Command was not processed during waitTimeout.|No Content|
+|**400**|Command with commandId was not sent for device with deviceGuid or wrong input parameters.|No Content|
+|**404**|Device or command was not found.|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="devicenotification_resource"></a>
+### DeviceNotification
+
+<a name="pollmany"></a>
+#### Poll for notifications 
+```
+GET /device/notification/poll
+```
+
+
+##### Description
+Polls new device notifications.
+
+This method returns all device notifications that were created after specified timestamp.
+
+In the case when no notifications were found, the method blocks until new notification is received. If no notifications are received within the waitTimeout period, the server returns an empty response. In this case, to continue polling, the client should repeat the call with the same timestamp value.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Query**|**deviceGuids**  <br>*optional*|Device guids|string||
+|**Query**|**names**  <br>*optional*|Notification names|string||
+|**Query**|**timestamp**  <br>*optional*|Timestamp to start from|string||
+|**Query**|**waitTimeout**  <br>*optional*|Wait timeout|integer (int64)|`30`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|< DeviceNotification > array|
+
+
+<a name="insert"></a>
+#### Create notification
+```
+POST /device/{deviceGuid}/notification
+```
+
+
+##### Description
+Creates notification
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**deviceGuid**  <br>*required*|Device GUID|string|
+|**Body**|**body**  <br>*required*|Notification body|DeviceNotification|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**201**|notification sent|DeviceNotification|
+|**400**|If request is malformed|No Content|
+|**403**|If device is not connected to network|No Content|
+|**404**|If device not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+<a name="query"></a>
+#### Get notifications
+```
+GET /device/{deviceGuid}/notification
+```
+
+
+##### Description
+Returns notifications by provided parameters
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Path**|**deviceGuid**  <br>*required*|Device GUID|string||
+|**Query**|**end**  <br>*optional*|End timestamp|string||
+|**Query**|**notification**  <br>*optional*|Notification name|string||
+|**Query**|**skip**  <br>*optional*|Skip param|integer (int32)|`0`|
+|**Query**|**sortField**  <br>*optional*|Sort field|string|`"timestamp"`|
+|**Query**|**sortOrder**  <br>*optional*|Sort order|string||
+|**Query**|**start**  <br>*optional*|Start timestamp|string||
+|**Query**|**take**  <br>*optional*|Limit param|integer (int32)|`100`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|successful operation|DeviceNotification|
+
+
+<a name="poll"></a>
+#### Poll for notifications 
+```
+GET /device/{deviceGuid}/notification/poll
+```
+
+
+##### Description
+Polls new device notifications for specified device Guid.
+
+This method returns all device notifications that were created after specified timestamp.
+
+In the case when no notifications were found, the method blocks until new notification is received. If no notifications are received within the waitTimeout period, the server returns an empty response. In this case, to continue polling, the client should repeat the call with the same timestamp value.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|Default|
+|---|---|---|---|---|
+|**Path**|**deviceGuid**  <br>*required*|Device GUID|string||
+|**Query**|**names**  <br>*optional*|Notification names|string||
+|**Query**|**timestamp**  <br>*optional*|Timestamp to start from|string||
+|**Query**|**waitTimeout**  <br>*optional*|Wait timeout|integer (int64)|`30`|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|OK|< DeviceNotification > array|
+
+
+<a name="get"></a>
+#### Get notification
+```
+GET /device/{deviceGuid}/notification/{id}
+```
+
+
+##### Description
+Returns notification by device guid and notification id
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Path**|**deviceGuid**  <br>*required*|Device GUID|string|
+|**Path**|**id**  <br>*required*|Notification id|integer (int64)|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|Returned notification by device guid and notification id|DeviceNotification|
+|**404**|If device or notification not found|No Content|
 
 ### Websockets
 
