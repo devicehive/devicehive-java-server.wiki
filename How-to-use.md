@@ -1274,6 +1274,162 @@ Deletes an existing device class.
 
 * `application/json`
 
+### JwtToken
+
+#### Resource Representation
+<a name="jwtpayload"></a>
+#### JwtPayload
+
+|Name|Schema|
+|---|---|
+|**actions**  <br>*optional*|< string > array|
+|**deviceGuids**  <br>*optional*|< string > array|
+|**networkIds**  <br>*optional*|< string > array|
+|**userId**  <br>*optional*|integer (int64)|
+
+
+<a name="jwtrequest"></a>
+#### JwtRequest
+
+|Name|Schema|
+|---|---|
+|**login**  <br>*optional*|string|
+|**password**  <br>*optional*|string|
+
+<a name="jwttoken"></a>
+#### JwtToken
+
+|Name|Schema|
+|---|---|
+|**refreshToken**  <br>*optional*|string|
+
+<a name="login"></a>
+#### Login
+```
+POST /token
+```
+
+
+##### Description
+Authenticates a user and returns a session-level JWT token.
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Body**|**body**  <br>*required*|Access key request|JwtRequest|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns the object with the following properties in the response body.|JwtToken|
+|**403**|If identity provider is not allowed|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="login"></a>
+#### Login
+```
+GET /token
+```
+
+
+##### Description
+Authenticates a user and returns a session-level JWT token.
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**200**|If successful, this method returns the object with the following properties in the response body.|JwtToken|
+|**403**|If identity provider is not allowed|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="tokenrequest"></a>
+#### JWT access and refresh token request
+```
+POST /token/create
+```
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Body**|**payload**  <br>*required*|Payload|JwtPayload|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**201**|If successful, this method returns a JWT access and refresh token in the response body.|[JwtToken|
+|**404**|If access token not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
+
+
+<a name="refreshtokenrequest"></a>
+#### JWT access token request with refresh token
+```
+POST /token/refresh
+```
+
+
+##### Parameters
+
+|Type|Name|Description|Schema|
+|---|---|---|---|
+|**Body**|**refreshToken**  <br>*required*|Refresh token|JwtToken|
+
+
+##### Responses
+
+|HTTP Code|Description|Schema|
+|---|---|---|
+|**201**|If successful, this method returns a JWT access token in the response body.|JwtToken|
+|**404**|If access token not found|No Content|
+
+
+##### Consumes
+
+* `application/json`
+
+
+##### Produces
+
+* `application/json`
 
 
 ## Operational Data
