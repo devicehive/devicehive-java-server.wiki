@@ -18,8 +18,6 @@ devicehive-backend/src/main/resources/application.properties
 
 devicehive-frontend/src/main/resources/application.properties
 
-devicehive-shim-kafka-impl/src/main/resources/kafka.properties
-
 In all 3 files, find the zookeeper.connect (zookeeper's contact point) and bootstrap.servers (list of Kafka brokers) properties and update them to the correct hostnames and ports.
 
 Build packages
