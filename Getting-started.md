@@ -53,7 +53,7 @@ The only variable that needs to be setup at the moment is a JWT secret.
 Create a variable called "JWT_SECRET" and set there a value, that should meet your security risks.
 Recommended key length is 128 bits, or more.
 
-If JWT secret was not set, it would be auto-generated at the system start up, and saved in the DB.
+At the system start up, if JWT secret was set, it would be saved in the DB, in other case, it would be auto-generated and saved in the DB as well.
 Each time system starts, it checks the environment variable first, then checks the value from DB, and after all generates a new key. So, unless the DB would not be recreated, already generated tokens would be valid.
 But still, using a system variable is a highly recommended option.
 
