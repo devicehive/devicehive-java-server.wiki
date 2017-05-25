@@ -7,6 +7,7 @@ In order to use DeviceHive framework you must have the following components inst
 * [Oracle JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or [OpenJDK 8](http://openjdk.java.net/)
 * [Maven](http://maven.apache.org/download.cgi)
 * [DeviceHiveJava source files](https://github.com/devicehive/devicehive-java-server). This is the main part of the [DeviceHive] framework
+* Setup environment variables
 
 Running Apache Kafka
 -----------------------
@@ -45,6 +46,16 @@ By default, DH expects a user with the username `postgres` and the password `123
 Create database with the name `devicehive` with the `postgres` user. This user should be the owner of the database.
 
 Database schema will be initialized on application startup.
+
+Setup environment variables
+---------------------
+The only variable that needs to be setup at the moment is a JWT secret.
+Create a variable called "JWT_SECRET" and set there a value, that should meet your security risks.
+Recommended key length is 128 bits, or more.
+
+If JWT secret was not set, it would be auto-generated at the system start up, and saved in the DB.
+Each time system starts, it checks the environment variable first, then checks the value from DB, and after all generates a new key. So, unless the DB would not be recreated, already generated tokens would be valid.
+But still, using a system variable is a highly recommended option.
 
 Running application
 ---------------------
