@@ -1321,4 +1321,164 @@ None
 | status        | string | Operation execution status (success or error).                 |
 | requestId     | object | Request unique identifier as specified in the request message. |
 
+Device: command/subscribe
+=========================
+
+Subscribes the device to commands. After subscription is completed, the
+server will start to send command/insert messages to the connected
+device.
+
+Request Message
+---------------
+
+### Authorization
+
+Device
+
+### Message Representation
+
+    {
+        "action": {string},
+        "requestId": {object},
+        "token": {string},
+        "timestamp": {datetime}
+    }
+
+### Message Parameters
+
+| Property Name | Required | Type     | Description                                                                                              |
+|---------------|----------|----------|----------------------------------------------------------------------------------------------------------|
+| action        | Yes      | string   | Action name: command/subscribe                                                                           |
+| requestId     | No       | object   | Request unique identifier, will be passed back in the response message.                                  |
+| token         | No       | string   | Access JSON Web Token (specify if not authenticated).                                                    |
+| timestamp     | No       | datetime | Timestamp of the last received command (UTC). If not specified, the server’s timestamp is taken instead. |
+
+Server Message
+--------------
+
+### Message Representation
+
+    {
+        "action": {string},
+        "status": {string},
+        "requestId": {object}
+    }
+
+### Message Parameters
+
+| Property Name | Type   | Description                                                    |
+|---------------|--------|----------------------------------------------------------------|
+| action        | string | Action name: command/subscribe                                 |
+| status        | string | Operation execution status (success or error).                 |
+| requestId     | object | Request unique identifier as specified in the request message. |
+
+Device: command/unsubscribe
+===========================
+
+Unsubscribes the device from commands.
+
+Request Message
+---------------
+
+### Authorization
+
+Device
+
+### Message Representation
+
+    {
+        "action": {string},
+        "requestId": {object},
+        "token": {string},
+    }
+
+### Message Parameters
+
+| Property Name | Required | Type   | Description                                                             |
+|---------------|----------|--------|-------------------------------------------------------------------------|
+| action        | Yes      | string | Action name: command/unsubscribe                                        |
+| requestId     | No       | object | Request unique identifier, will be passed back in the response message. |
+| token         | No       | string | Access JSON Web Token (specify if not authenticated).                   |
+
+Server Message
+--------------
+
+### Message Representation
+
+    {
+        "action": {string},
+        "status": {string},
+        "requestId": {object}
+    }
+
+### Message Parameters
+
+| Property Name | Type   | Description                                                    |
+|---------------|--------|----------------------------------------------------------------|
+| action        | string | Action name: command/unsubscribe                               |
+| status        | string | Operation execution status (success or error).                 |
+| requestId     | object | Request unique identifier as specified in the request message. |
+
+Device: command/update
+======================
+
+Updates an existing device command.
+
+Request Message
+---------------
+
+### Authorization
+
+Device
+
+### Message Representation
+
+    {
+        "action": {string},
+        "requestId": {object},
+        "token": {string},
+        "commandId": {integer},
+        "command": {
+            "command": {string},
+            "parameters": {object},
+            "lifetime": {integer},
+            "status": {string},
+            "result": {object}
+        }
+    }
+
+### Message Parameters
+
+| Property Name      | Required | Type    | Description                                                                   |
+|--------------------|----------|---------|-------------------------------------------------------------------------------|
+| action             | Yes      | string  | Action name: command/update                                                   |
+| requestId          | No       | object  | Request unique identifier, will be passed back in the response message.       |
+| token              | No       | string  | Access JSON Web Token (specify if not authenticated).                         |
+| commandId          | Yes      | integer | Device command identifier.                                                    |
+| command            | Yes      | object  | A [DeviceCommand][] resource to update.                                       |
+| command.command    | No       | string  | Command name.                                                                 |
+| command.parameters | No       | object  | Command parameters, a JSON object with an arbitrary structure.                |
+| command.lifetime   | No       | integer | Command lifetime, a number of seconds until this command expires.             |
+| command.status     | No       | string  | Command status, as reported by device or related infrastructure.              |
+| command.result     | No       | object  | Command execution result, an optional value that could be provided by device. |
+
+Server Message
+--------------
+
+### Message Representation
+
+    {
+        "action": {string},
+        "status": {string},
+        "requestId": {object}
+    }
+
+### Message Parameters
+
+| Property Name | Type   | Description                                                    |
+|---------------|--------|----------------------------------------------------------------|
+| action        | string | Action name: command/update                                    |
+| status        | string | Operation execution status (success or error).                 |
+| requestId     | object | Request unique identifier as specified in the request message. |
+
 
