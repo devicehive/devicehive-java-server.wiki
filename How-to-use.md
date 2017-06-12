@@ -666,6 +666,17 @@ Deletes an existing device network.
 
 ### Device
 
+#### Resource Representation
+
+|Name|Description|Schema|
+|---|---|---|
+|**data**  <br>*optional*||[JsonStringWrapper](#jsonstringwrapper)|
+|**deviceId**  <br>*optional*||string|
+|**id**  <br>*optional*||integer (int64)|
+|**isBlocked**  <br>*optional*|**Default** : `false`|boolean|
+|**name**  <br>*required*|**Length** : `1 - 128`|string|
+|**networkId**  <br>*optional*||integer (int64)|
+
 <a name="list"></a>
 #### List devices
 ```
