@@ -664,31 +664,7 @@ Deletes an existing device network.
 
 * `application/json`
 
-
 ### Device
-
-Represents a unit that runs microcode.
-
-Method|Authorization|Uri
------|-----|-----
-list|GetDevice|GET /device
-get|GetDevice|GET /device/{id}
-register|RegisterDevice|PUT /device/{id}
-delete|RegisterDevice|DELETE /device/{id}
-equipment|GetDeviceState|GET /device/{id}/equipment
-equipmentByCode| GetDeviceState| GET /device/{id}/equipment/{code}
-
-#### Resource Representation
-
-name | value 
------|-------
-id | (integer, optional)
-guid | (string, optional)
-name | (string)
-data | (JsonStringWrapper, optional)
-network | (NetworkVO, optional)
-deviceClass | (DeviceClassVO, optional)
-isBlocked | (boolean, optional)
 
 <a name="list"></a>
 #### List devices
@@ -705,14 +681,13 @@ Gets list of devices.
 
 |Type|Name|Description|Schema|Default|
 |---|---|---|---|---|
-|**Query**|**deviceClassId**  <br>*optional*|Filter by associated device class identifier.|integer (int64)||
-|**Query**|**deviceClassName**  <br>*optional*|Filter by associated device class name.|string||
+|**Header**|**Authorization**  <br>*required*|Authorization token|string||
 |**Query**|**name**  <br>*optional*|Filter by device name.|string||
 |**Query**|**namePattern**  <br>*optional*|Filter by device name pattern.|string||
 |**Query**|**networkId**  <br>*optional*|Filter by associated network identifier.|integer (int64)||
 |**Query**|**networkName**  <br>*optional*|Filter by associated network name.|string||
 |**Query**|**skip**  <br>*optional*|Number of records to skip from the result list.|integer (int32)|`0`|
-|**Query**|**sortField**  <br>*optional*|Result list sort field.|enum (Name, Status, Network, DeviceClass)||
+|**Query**|**sortField**  <br>*optional*|Result list sort field.|enum (Name, Status, Network)||
 |**Query**|**sortOrder**  <br>*optional*|Result list sort order.|enum (ASC, DESC)||
 |**Query**|**take**  <br>*optional*|Number of records to take from the result list.|integer (int32)|`20`|
 
@@ -721,7 +696,7 @@ Gets list of devices.
 
 |HTTP Code|Description|Schema|
 |---|---|---|
-|**200**|If successful, this method returns array of Device resources in the response body.|< Device > array|
+|**200**|If successful, this method returns array of Device resources in the response body.|< [DeviceVO](#devicevo) > array|
 |**400**|If request parameters invalid|No Content|
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
@@ -752,6 +727,7 @@ Gets information about device.
 
 |Type|Name|Description|Schema|
 |---|---|---|---|
+|**Header**|**Authorization**  <br>*required*|Authorization token|string|
 |**Path**|**id**  <br>*required*|Device unique identifier.|string|
 
 
@@ -784,15 +760,16 @@ PUT /device/{id}
 
 
 ##### Description
-Registers or updates a device. For initial device registration, only 'name' and 'deviceClass' properties are required.
+Registers or updates a device. For initial device registration, only 'name' property is required.
 
 
 ##### Parameters
 
 |Type|Name|Description|Schema|
 |---|---|---|---|
+|**Header**|**Authorization**  <br>*required*|Authorization token|string|
 |**Path**|**id**  <br>*required*|Device unique identifier.|string|
-|**Body**|**body**  <br>*required*|Device body|Device|
+|**Body**|**body**  <br>*required*|Device body|[DeviceUpdate](#deviceupdate)|
 
 
 ##### Responses
@@ -830,6 +807,7 @@ Deletes an existing device.
 
 |Type|Name|Description|Schema|
 |---|---|---|---|
+|**Header**|**Authorization**  <br>*required*|Authorization token|string|
 |**Path**|**id**  <br>*required*|Device unique identifier.|string|
 
 
@@ -842,209 +820,6 @@ Deletes an existing device.
 |**401**|If request is not authorized|No Content|
 |**403**|If principal doesn't have permissions|No Content|
 |**404**|If device is not found|No Content|
-
-
-##### Consumes
-
-* `application/json`
-
-
-##### Produces
-
-* `application/json`
-
-
-<a name="equipment"></a>
-#### Get device's equipment
-```
-GET /device/{id}/equipment
-```
-
-
-##### Description
-Gets current state of device equipment.
-The equipment state is tracked by framework and it could be updated by sending 'equipment' notification with the following parameters:
-equipment: equipment code
-parameters: current equipment state
-
-
-##### Parameters
-
-|Type|Name|Description|Schema|
-|---|---|---|---|
-|**Path**|**id**  <br>*required*|Device unique identifier.|string|
-
-
-##### Responses
-
-|HTTP Code|Description|Schema|
-|---|---|---|
-|**200**|If successful, this method returns an array of DeviceEquipment resources in the response body.|< DeviceEquipment > array|
-|**400**|If request is malformed|No Content|
-|**401**|If request is not authorized|No Content|
-|**403**|If principal doesn't have permissions|No Content|
-|**404**|If device is not found|No Content|
-
-
-##### Consumes
-
-* `application/json`
-
-
-##### Produces
-
-* `application/json`
-
-
-<a name="equipmentbycode"></a>
-#### Get current state of equipment
-```
-GET /device/{id}/equipment/{code}
-```
-
-
-##### Description
-Gets current state of device equipment by code.
-
-
-##### Parameters
-
-|Type|Name|Description|Schema|
-|---|---|---|---|
-|**Path**|**code**  <br>*required*|Equipment code.|string|
-|**Path**|**id**  <br>*required*|Device unique identifier.|string|
-
-
-##### Responses
-
-|HTTP Code|Description|Schema|
-|---|---|---|
-|**200**|If successful, this method returns a DeviceEquipment resource in the response body.|DeviceEquipment|
-|**401**|If request is not authorized|No Content|
-|**403**|If principal doesn't have permissions|No Content|
-|**404**|If device or equipment is not found.|No Content|
-
-
-##### Consumes
-
-* `application/json`
-
-
-##### Produces
-
-* `application/json`
-
-### JwtToken
-
-#### Resource Representation
-<a name="jwtpayload"></a>
-#### JwtPayload
-
-|Name|Schema|
-|---|---|
-|**actions**  <br>*optional*|< string > array|
-|**deviceGuids**  <br>*optional*|< string > array|
-|**networkIds**  <br>*optional*|< string > array|
-|**userId**  <br>*optional*|integer (int64)|
-
-
-<a name="jwtrequest"></a>
-#### JwtRequest
-
-|Name|Schema|
-|---|---|
-|**login**  <br>*optional*|string|
-|**password**  <br>*optional*|string|
-
-<a name="jwttoken"></a>
-#### JwtToken
-
-|Name|Schema|
-|---|---|
-|**refreshToken**  <br>*optional*|string|
-
-
-<a name="login"></a>
-#### Login
-```
-GET /token
-```
-
-
-##### Description
-Authenticates a user and returns a session-level JWT token.
-
-
-##### Responses
-
-|HTTP Code|Description|Schema|
-|---|---|---|
-|**200**|If successful, this method returns the object with the following properties in the response body.|JwtToken|
-|**403**|If identity provider is not allowed|No Content|
-
-
-##### Consumes
-
-* `application/json`
-
-
-##### Produces
-
-* `application/json`
-
-
-<a name="tokenrequest"></a>
-#### JWT access and refresh token request
-```
-POST /token/create
-```
-
-
-##### Parameters
-
-|Type|Name|Description|Schema|
-|---|---|---|---|
-|**Body**|**payload**  <br>*required*|Payload|JwtPayload|
-
-
-##### Responses
-
-|HTTP Code|Description|Schema|
-|---|---|---|
-|**201**|If successful, this method returns a JWT access and refresh token in the response body.|[JwtToken|
-|**404**|If access token not found|No Content|
-
-
-##### Consumes
-
-* `application/json`
-
-
-##### Produces
-
-* `application/json`
-
-
-<a name="refreshtokenrequest"></a>
-#### JWT access token request with refresh token
-```
-POST /token/refresh
-```
-
-
-##### Parameters
-
-|Type|Name|Description|Schema|
-|---|---|---|---|
-|**Body**|**refreshToken**  <br>*required*|Refresh token|JwtToken|
-
-
-##### Responses
-
-|HTTP Code|Description|Schema|
-|---|---|---|
-|**201**|If successful, this method returns a JWT access token in the response body.|JwtToken|
-|**404**|If access token not found|No Content|
 
 
 ##### Consumes
