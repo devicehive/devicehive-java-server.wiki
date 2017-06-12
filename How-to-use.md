@@ -1481,4 +1481,195 @@ Server Message
 | status        | string | Operation execution status (success or error).                 |
 | requestId     | object | Request unique identifier as specified in the request message. |
 
+Device: device/get
+==================
+
+Gets information about the current device.
+
+Request Message
+---------------
+
+### Authorization
+
+Device
+
+### Message Representation
+
+    {
+        "action": {string},
+        "requestId": {object},
+        "token": {string},
+    }
+
+### Message Parameters
+
+| Property Name | Required | Type   | Description                                                             |
+|---------------|----------|--------|-------------------------------------------------------------------------|
+| action        | Yes      | string | Action name: device/get                                                 |
+| requestId     | No       | object | Request unique identifier, will be passed back in the response message. |
+| token         | No       | string | Access JSON Web Token (specify if not authenticated).                   |
+
+Server Message
+--------------
+
+### Message Representation
+
+    {
+        "action": {string},
+        "status": {string},
+        "requestId": {object},
+        "device": {
+            "id": {string},
+            "name": {string},
+            "status": {string},
+            "data": {object},
+            "network": {
+                "id": {integer},
+                "name": {string},
+                "description": {string}
+            }
+        }
+    }
+
+### Message Parameters
+
+| Property Name              | Type    | Description                                                                                             |
+|----------------------------|---------|---------------------------------------------------------------------------------------------------------|
+| action                     | string  | Action name: device/get                                                                                 |
+| status                     | string  | Operation execution status (success or error).                                                          |
+| requestId                  | object  | Request unique identifier as specified in the request message.                                          |
+| device                     | object  | The [Device][] resource representing the current device.                                                |
+| device.id                  | string  | Device unique identifier.                                                                               |
+| device.name                | string  | Device display name.                                                                                    |
+| device.status              | string  | Device operation status. The status is optional and it can be set to an arbitrary value, if applicable. |
+| device.data                | object  | Device data, a JSON object with an arbitrary structure.                                                 |
+| device.network             | object  | Associated network object.                                                                              |
+| device.network.id          | integer | Network identifier.                                                                                     |
+| device.network.name        | string  | Network display name.                                                                                   |
+| device.network.description | string  | Network description.                                                                                    |
+
+Device: device/save
+===================
+
+Registers or updates a device.
+
+Request Message
+---------------
+
+### Authorization
+
+Device
+
+### Message Representation
+
+    {
+        "action": {string},
+        "requestId": {object},
+        "token": {string},
+        "deviceId": {string},
+        "device": {
+            "id": {string},
+            "name": {string},
+            "data": {object},
+            "networkId": {integer},
+            "isBlocked": {boolean}
+        }
+    }
+
+### Message Parameters
+
+| Property Name    | Required | Type    | Description                                                             |
+|------------------|----------|---------|-------------------------------------------------------------------------|
+| action           | Yes      | string  | Action name: device/save                                                |
+| requestId        | No       | object  | Request unique identifier, will be passed back in the response message. |
+| token            | Yes      | string  | Access JSON Web Token (specify if not authenticated).                   |
+| deviceId         | No       | string  | Device unique identifier (specify if not authenticated).                |
+| device           | Yes      | object  | A [Device][] resource to register or update.                            |
+| device.id        | No       | string  | Device unique identifier.                                               |
+| device.name      | No       | string  | Device display name.                                                    |
+| device.data      | No       | object  | Device data, a JSON object with an arbitrary structure.                 |
+| device.networkId | No       | integer | Associated network id.                                                  |
+| device.isBlocked | No       | boolean | Indicates whether device is blocked.                                    |
+
+Server Message
+--------------
+
+### Message Representation
+
+    {
+        "action": {string},
+        "status": {string},
+        "requestId": {object}
+    }
+
+### Message Parameters
+
+| Property Name | Type   | Description                                                    |
+|---------------|--------|----------------------------------------------------------------|
+| action        | string | Action name: device/save                                       |
+| status        | string | Operation execution status (success or error).                 |
+| requestId     | object | Request unique identifier as specified in the request message. |
+
+Device: notification/insert
+===========================
+
+Creates new device notification.
+
+Request Message
+---------------
+
+### Authorization
+
+Device
+
+### Message Representation
+
+    {
+        "action": {string},
+        "requestId": {object},
+        "token": {string},
+        "notification": {
+            "notification": {string},
+            "parameters": {object}
+        }
+    }
+
+### Message Parameters
+
+| Property Name             | Required | Type   | Description                                                             |
+|---------------------------|----------|--------|-------------------------------------------------------------------------|
+| action                    | Yes      | string | Action name: notification/insert                                        |
+| requestId                 | No       | object | Request unique identifier, will be passed back in the response message. |
+| token                     | No       | string | Access JSON Web Token (specify if not authenticated).                   |
+| notification              | Yes      | object | A [DeviceNotification][] resource to create.                            |
+| notification.notification | Yes      | string | Notification name.                                                      |
+| notification.parameters   | No       | object | Notification parameters, a JSON object with an arbitrary structure.     |
+
+Server Message
+--------------
+
+### Message Representation
+
+    {
+        "action": {string},
+        "status": {string},
+        "requestId": {object},
+        "notification": {
+            "id": {integer},
+            "timestamp": {datetime}
+        }
+    }
+
+### Message Parameters
+
+| Property Name          | Type     | Description                                                    |
+|------------------------|----------|----------------------------------------------------------------|
+| action                 | string   | Action name: notification/insert                               |
+| status                 | string   | Operation execution status (success or error).                 |
+| requestId              | object   | Request unique identifier as specified in the request message. |
+| notification           | object   | An inserted [DeviceNotification][] resource.                   |
+| notification.id        | integer  | Notification identifier.                                       |
+| notification.timestamp | datetime | Notification timestamp (UTC).                                  |
+
+
 
