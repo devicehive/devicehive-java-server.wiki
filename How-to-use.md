@@ -1287,7 +1287,7 @@ messages may exclude JSON Web Token parameter.
 
 None
 
-#### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1295,7 +1295,7 @@ None
         "token": {string}
     }
 
-#### Message Parameters
+##### Message Parameters
 
 | Property Name | Required | Type   | Description                                                             |
 |---------------|----------|--------|-------------------------------------------------------------------------|
@@ -1305,7 +1305,7 @@ None
 
 ##### Server Message
 
-#### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1313,7 +1313,7 @@ None
         "requestId": {object}
     }
 
-#### Message Parameters
+##### Message Parameters
 
 | Property Name | Type   | Description                                                    |
 |---------------|--------|----------------------------------------------------------------|
@@ -1321,21 +1321,19 @@ None
 | status        | string | Operation execution status (success or error).                 |
 | requestId     | object | Request unique identifier as specified in the request message. |
 
-Device: command/subscribe
-=========================
+#### Device: command/subscribe
 
 Subscribes the device to commands. After subscription is completed, the
 server will start to send command/insert messages to the connected
 device.
 
-Request Message
----------------
+##### Request Message
 
-### Authorization
+##### Authorization
 
 Device
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1344,7 +1342,7 @@ Device
         "timestamp": {datetime}
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name | Required | Type     | Description                                                                                              |
 |---------------|----------|----------|----------------------------------------------------------------------------------------------------------|
@@ -1353,10 +1351,9 @@ Device
 | token         | No       | string   | Access JSON Web Token (specify if not authenticated).                                                    |
 | timestamp     | No       | datetime | Timestamp of the last received command (UTC). If not specified, the server’s timestamp is taken instead. |
 
-Server Message
---------------
+##### Server Message
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1364,7 +1361,7 @@ Server Message
         "requestId": {object}
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name | Type   | Description                                                    |
 |---------------|--------|----------------------------------------------------------------|
@@ -1372,19 +1369,17 @@ Server Message
 | status        | string | Operation execution status (success or error).                 |
 | requestId     | object | Request unique identifier as specified in the request message. |
 
-Device: command/unsubscribe
-===========================
+#### Device: command/unsubscribe
 
 Unsubscribes the device from commands.
 
-Request Message
----------------
+##### Request Message
 
-### Authorization
+##### Authorization
 
 Device
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1392,7 +1387,7 @@ Device
         "token": {string},
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name | Required | Type   | Description                                                             |
 |---------------|----------|--------|-------------------------------------------------------------------------|
@@ -1400,10 +1395,9 @@ Device
 | requestId     | No       | object | Request unique identifier, will be passed back in the response message. |
 | token         | No       | string | Access JSON Web Token (specify if not authenticated).                   |
 
-Server Message
---------------
+##### Server Message
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1411,7 +1405,7 @@ Server Message
         "requestId": {object}
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name | Type   | Description                                                    |
 |---------------|--------|----------------------------------------------------------------|
@@ -1419,19 +1413,17 @@ Server Message
 | status        | string | Operation execution status (success or error).                 |
 | requestId     | object | Request unique identifier as specified in the request message. |
 
-Device: command/update
-======================
+#### Device: command/update
 
 Updates an existing device command.
 
-Request Message
----------------
+##### Request Message
 
-### Authorization
+##### Authorization
 
 Device
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1447,7 +1439,7 @@ Device
         }
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name      | Required | Type    | Description                                                                   |
 |--------------------|----------|---------|-------------------------------------------------------------------------------|
@@ -1462,10 +1454,9 @@ Device
 | command.status     | No       | string  | Command status, as reported by device or related infrastructure.              |
 | command.result     | No       | object  | Command execution result, an optional value that could be provided by device. |
 
-Server Message
---------------
+##### Server Message
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1473,7 +1464,7 @@ Server Message
         "requestId": {object}
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name | Type   | Description                                                    |
 |---------------|--------|----------------------------------------------------------------|
@@ -1481,19 +1472,17 @@ Server Message
 | status        | string | Operation execution status (success or error).                 |
 | requestId     | object | Request unique identifier as specified in the request message. |
 
-Device: device/get
-==================
+#### Device: device/get
 
 Gets information about the current device.
 
-Request Message
----------------
+##### Request Message
 
-### Authorization
+##### Authorization
 
 Device
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1501,7 +1490,7 @@ Device
         "token": {string},
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name | Required | Type   | Description                                                             |
 |---------------|----------|--------|-------------------------------------------------------------------------|
@@ -1509,10 +1498,9 @@ Device
 | requestId     | No       | object | Request unique identifier, will be passed back in the response message. |
 | token         | No       | string | Access JSON Web Token (specify if not authenticated).                   |
 
-Server Message
---------------
+##### Server Message
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1531,7 +1519,7 @@ Server Message
         }
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name              | Type    | Description                                                                                             |
 |----------------------------|---------|---------------------------------------------------------------------------------------------------------|
@@ -1548,19 +1536,17 @@ Server Message
 | device.network.name        | string  | Network display name.                                                                                   |
 | device.network.description | string  | Network description.                                                                                    |
 
-Device: device/save
-===================
+#### Device: device/save
 
 Registers or updates a device.
 
-Request Message
----------------
+##### Request Message
 
-### Authorization
+##### Authorization
 
 Device
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1576,7 +1562,7 @@ Device
         }
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name    | Required | Type    | Description                                                             |
 |------------------|----------|---------|-------------------------------------------------------------------------|
@@ -1591,10 +1577,9 @@ Device
 | device.networkId | No       | integer | Associated network id.                                                  |
 | device.isBlocked | No       | boolean | Indicates whether device is blocked.                                    |
 
-Server Message
---------------
+##### Server Message
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1602,7 +1587,7 @@ Server Message
         "requestId": {object}
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name | Type   | Description                                                    |
 |---------------|--------|----------------------------------------------------------------|
@@ -1610,19 +1595,17 @@ Server Message
 | status        | string | Operation execution status (success or error).                 |
 | requestId     | object | Request unique identifier as specified in the request message. |
 
-Device: notification/insert
-===========================
+#### Device: notification/insert
 
 Creates new device notification.
 
-Request Message
----------------
+##### Request Message
 
-### Authorization
+##### Authorization
 
 Device
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1634,7 +1617,7 @@ Device
         }
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name             | Required | Type   | Description                                                             |
 |---------------------------|----------|--------|-------------------------------------------------------------------------|
@@ -1645,10 +1628,9 @@ Device
 | notification.notification | Yes      | string | Notification name.                                                      |
 | notification.parameters   | No       | object | Notification parameters, a JSON object with an arbitrary structure.     |
 
-Server Message
---------------
+##### Server Message
 
-### Message Representation
+##### Message Representation
 
     {
         "action": {string},
@@ -1660,7 +1642,7 @@ Server Message
         }
     }
 
-### Message Parameters
+##### Message Parameters
 
 | Property Name          | Type     | Description                                                    |
 |------------------------|----------|----------------------------------------------------------------|
