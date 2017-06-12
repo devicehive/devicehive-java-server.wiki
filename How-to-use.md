@@ -666,6 +666,8 @@ Deletes an existing device network.
 
 ### Device
 
+Represents a device, a unit that runs microcode and communicates to this API.
+
 #### Resource Representation
 
 |Name|Description|Schema|
