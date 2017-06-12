@@ -1323,41 +1323,6 @@ Deletes an existing device class.
 |---|---|
 |**refreshToken**  <br>*optional*|string|
 
-<a name="login"></a>
-#### Login
-```
-POST /token
-```
-
-
-##### Description
-Authenticates a user and returns a session-level JWT token.
-
-
-##### Parameters
-
-|Type|Name|Description|Schema|
-|---|---|---|---|
-|**Body**|**body**  <br>*required*|Access key request|JwtRequest|
-
-
-##### Responses
-
-|HTTP Code|Description|Schema|
-|---|---|---|
-|**200**|If successful, this method returns the object with the following properties in the response body.|JwtToken|
-|**403**|If identity provider is not allowed|No Content|
-
-
-##### Consumes
-
-* `application/json`
-
-
-##### Produces
-
-* `application/json`
-
 
 <a name="login"></a>
 #### Login
