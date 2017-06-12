@@ -46,7 +46,6 @@ The DeviceHive Server is the central part of the framework which allows differen
     + [JwtRequest](#jwtrequest)
     + [JwtToken](#jwttoken-1)
     + [Login](#login)
-    + [Login](#login-1)
     + [JWT access and refresh token request](#jwt-access-and-refresh-token-request)
     + [JWT access token request with refresh token](#jwt-access-token-request-with-refresh-token)
 - [Operational Data](#operational-data)
