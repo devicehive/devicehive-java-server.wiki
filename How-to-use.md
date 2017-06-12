@@ -1281,13 +1281,13 @@ srv: command/insert|Server|n/a|Notifies the device about new command.
 Authenticates a device. After successful authentication, all subsequent
 messages may exclude JSON Web Token parameter.
 
-#### Request Message
+##### Request Message
 
-#### Authorization
+##### Authorization
 
 None
 
-### Message Representation
+#### Message Representation
 
     {
         "action": {string},
@@ -1295,7 +1295,7 @@ None
         "token": {string}
     }
 
-### Message Parameters
+#### Message Parameters
 
 | Property Name | Required | Type   | Description                                                             |
 |---------------|----------|--------|-------------------------------------------------------------------------|
@@ -1303,9 +1303,9 @@ None
 | requestId     | No       | object | Request unique identifier, will be passed back in the response message. |
 | token         | Yes      | string | Access JSON Web Token.                                                  |
 
-#### Server Message
+##### Server Message
 
-### Message Representation
+#### Message Representation
 
     {
         "action": {string},
@@ -1313,7 +1313,7 @@ None
         "requestId": {object}
     }
 
-### Message Parameters
+#### Message Parameters
 
 | Property Name | Type   | Description                                                    |
 |---------------|--------|----------------------------------------------------------------|
