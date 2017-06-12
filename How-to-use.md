@@ -1275,3 +1275,50 @@ device/save|Device|Device|Registers or updates a device.
 notification/insert|Device|Device|Creates new device notification.
 server/info|Device|None|Gets meta-information of the current API.
 srv: command/insert|Server|n/a|Notifies the device about new command.
+
+#### Device: authenticate
+
+Authenticates a device. After successful authentication, all subsequent
+messages may exclude JSON Web Token parameter.
+
+#### Request Message
+
+#### Authorization
+
+None
+
+### Message Representation
+
+    {
+        "action": {string},
+        "requestId": {object},
+        "token": {string}
+    }
+
+### Message Parameters
+
+| Property Name | Required | Type   | Description                                                             |
+|---------------|----------|--------|-------------------------------------------------------------------------|
+| action        | Yes      | string | Action name: authenticate                                               |
+| requestId     | No       | object | Request unique identifier, will be passed back in the response message. |
+| token         | Yes      | string | Access JSON Web Token.                                                  |
+
+#### Server Message
+
+### Message Representation
+
+    {
+        "action": {string},
+        "status": {string},
+        "requestId": {object}
+    }
+
+### Message Parameters
+
+| Property Name | Type   | Description                                                    |
+|---------------|--------|----------------------------------------------------------------|
+| action        | string | Action name: authenticate                                      |
+| status        | string | Operation execution status (success or error).                 |
+| requestId     | object | Request unique identifier as specified in the request message. |
+
+
