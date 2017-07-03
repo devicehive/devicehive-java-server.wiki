@@ -1547,7 +1547,7 @@ Device
 
 #### Device: device/list
 
-Gets information about the current device.
+Gets the list of devices.
 
 ##### Request Message
 
@@ -1560,14 +1560,14 @@ Device
     {
         "action": {string},
         "requestId": {object},
-        "token": {string},
+        "token": {string}
     }
 
 ##### Message Parameters
 
 | Property Name | Required | Type   | Description                                                             |
 |---------------|----------|--------|-------------------------------------------------------------------------|
-| action        | Yes      | string | Action name: device/get                                                 |
+| action        | Yes      | string | Action name: device/list                                                 |
 | requestId     | No       | object | Request unique identifier, will be passed back in the response message. |
 | token         | No       | string | Access JSON Web Token (specify if not authenticated).                   |
 
@@ -1577,19 +1577,16 @@ Device
 
     {
         "action": {string},
-        "status": {string},
         "requestId": {object},
-        "device": {
+        "status": {string},
+        "devices": [{
             "id": {string},
             "name": {string},
             "status": {string},
             "data": {object},
-            "network": {
-                "id": {integer},
-                "name": {string},
-                "description": {string}
-            }
-        }
+            "networkId": {integer},
+            "isBlocked": {boolean}
+        }]
     }
 
 ##### Message Parameters
@@ -1597,17 +1594,17 @@ Device
 | Property Name              | Type    | Description                                                                                             |
 |----------------------------|---------|---------------------------------------------------------------------------------------------------------|
 | action                     | string  | Action name: device/get                                                                                 |
-| status                     | string  | Operation execution status (success or error).                                                          |
 | requestId                  | object  | Request unique identifier as specified in the request message.                                          |
-| device                     | object  | The [Device][] resource representing the current device.                                                |
+| status                     | string  | Operation execution status (success or error).                                                          |
+| devices                    | array  | The array of Devices.                                                             
+|
+| device                     | object  | The [Device][] resource representing the user device.                                                |
 | device.id                  | string  | Device unique identifier.                                                                               |
 | device.name                | string  | Device display name.                                                                                    |
 | device.status              | string  | Device operation status. The status is optional and it can be set to an arbitrary value, if applicable. |
 | device.data                | object  | Device data, a JSON object with an arbitrary structure.                                                 |
-| device.network             | object  | Associated network object.                                                                              |
-| device.network.id          | integer | Network identifier.                                                                                     |
-| device.network.name        | string  | Network display name.                                                                                   |
-| device.network.description | string  | Network description.                                                                                    |
+| device.networkId           | integer | Network identifier.                                                                              |
+| device.isBlocked           | boolean | Device isBlocked identifier.                                                                                    |
 
 #### Device: device/save
 
