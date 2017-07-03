@@ -1545,6 +1545,70 @@ Device
 | device.network.name        | string  | Network display name.                                                                                   |
 | device.network.description | string  | Network description.                                                                                    |
 
+#### Device: device/list
+
+Gets information about the current device.
+
+##### Request Message
+
+##### Authorization
+
+Device
+
+##### Message Representation
+
+    {
+        "action": {string},
+        "requestId": {object},
+        "token": {string},
+    }
+
+##### Message Parameters
+
+| Property Name | Required | Type   | Description                                                             |
+|---------------|----------|--------|-------------------------------------------------------------------------|
+| action        | Yes      | string | Action name: device/get                                                 |
+| requestId     | No       | object | Request unique identifier, will be passed back in the response message. |
+| token         | No       | string | Access JSON Web Token (specify if not authenticated).                   |
+
+##### Server Message
+
+##### Message Representation
+
+    {
+        "action": {string},
+        "status": {string},
+        "requestId": {object},
+        "device": {
+            "id": {string},
+            "name": {string},
+            "status": {string},
+            "data": {object},
+            "network": {
+                "id": {integer},
+                "name": {string},
+                "description": {string}
+            }
+        }
+    }
+
+##### Message Parameters
+
+| Property Name              | Type    | Description                                                                                             |
+|----------------------------|---------|---------------------------------------------------------------------------------------------------------|
+| action                     | string  | Action name: device/get                                                                                 |
+| status                     | string  | Operation execution status (success or error).                                                          |
+| requestId                  | object  | Request unique identifier as specified in the request message.                                          |
+| device                     | object  | The [Device][] resource representing the current device.                                                |
+| device.id                  | string  | Device unique identifier.                                                                               |
+| device.name                | string  | Device display name.                                                                                    |
+| device.status              | string  | Device operation status. The status is optional and it can be set to an arbitrary value, if applicable. |
+| device.data                | object  | Device data, a JSON object with an arbitrary structure.                                                 |
+| device.network             | object  | Associated network object.                                                                              |
+| device.network.id          | integer | Network identifier.                                                                                     |
+| device.network.name        | string  | Network display name.                                                                                   |
+| device.network.description | string  | Network description.                                                                                    |
+
 #### Device: device/save
 
 Registers or updates a device.
