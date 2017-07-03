@@ -1596,7 +1596,7 @@ Device
 | action                     | string  | Action name: device/get                                                                                 |
 | requestId                  | object  | Request unique identifier as specified in the request message.                                          |
 | status                     | string  | Operation execution status (success or error).                                                          |
-| devices                    | array  | The array of Devices.                                                             
+| devices                    | array   | The array of Devices.                                                             
 |
 | device                     | object  | The [Device][] resource representing the user device.                                                |
 | device.id                  | string  | Device unique identifier.                                                                               |
