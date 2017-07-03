@@ -54,7 +54,7 @@ The DeviceHive Server is the central part of the framework which allows differen
     + [Poll for notifications](#poll-for-notifications-1)
     + [Get notification](#get-notification)
   * [Websockets](#websockets)
-    + [Device: authenticate](#ws-device-authenticate)
+    + [Device: authenticate](#device-authenticate)
 
 
 ## Metadata
